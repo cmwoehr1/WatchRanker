@@ -54,6 +54,10 @@ Pages use hash links: `#brand-<id>`, `#fakes-<id>` and `#watch-<id>`.
 
 The data itself is not in this repository. It lives in the artifact's database. To keep a copy, use the **Download backup** button in the app.
 
+## Project scope
+
+[`docs/PROJECT_SCOPE.md`](docs/PROJECT_SCOPE.md) covers the full requirements, the brands moved to a different tier and why, the country corrections, and current status. It's exported from the live [scope doc on claude.ai](https://claude.ai/artifact/M2uwX6nofw3GHJQZH3igtN).
+
 ## Running it
 
 To run the file somewhere other than claude.ai, you need to provide a `window.claude` object that offers the `db`, `user`, `assets` and `downloads` capabilities. If no database is available, the page says so.
