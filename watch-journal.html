@@ -1,0 +1,1285 @@
+<title>Watch Research Journal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one editorial column (max 1100px) under a sticky masthead with global search; the brand index has a sticky scrub rail on its right edge. */
+:root{
+  --bg:#F8F9FA; --surface:#FFFFFF; --ink:#14171D; --muted:#5F6571; --rule:#E1E4E8;
+  --accent:#1D3B6F; --accent-ink:#FFFFFF; --accent-soft:#E7ECF5;
+  --danger:#A32A2E; --danger-soft:#F7E8E8; --shadow:0 18px 40px rgba(16,24,40,.14);
+  --font-display:"Bodoni Moda","Didot","Bodoni 72",Georgia,"Times New Roman",serif;
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --head-h:72px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#101317; --surface:#171B21; --ink:#ECEEF1; --muted:#9BA2AE; --rule:#2A3039;
+  --accent:#9FBBEA; --accent-ink:#0E1420; --accent-soft:#1C2738;
+  --danger:#F09595; --danger-soft:#3A2023; --shadow:0 18px 40px rgba(0,0,0,.5); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#101317; --surface:#171B21; --ink:#ECEEF1; --muted:#9BA2AE; --rule:#2A3039;
+  --accent:#9FBBEA; --accent-ink:#0E1420; --accent-soft:#1C2738;
+  --danger:#F09595; --danger-soft:#3A2023; --shadow:0 18px 40px rgba(0,0,0,.5); color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0}
+h1,h2,h3{font-family:var(--font-display);font-weight:500;text-wrap:balance;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.02}
+h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.15}
+h3{font-size:1.3rem;line-height:1.2}
+.num{font-variant-numeric:tabular-nums}
+
+/* Masthead */
+.mast{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.mast-in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding-block:12px}
+.logo{font-family:var(--font-display);font-size:1.45rem;text-decoration:none;white-space:nowrap;line-height:1}
+.logo em{font-style:italic;color:var(--accent)}
+.tools{display:flex;gap:8px;align-items:center}
+.pill{border:1px solid var(--rule);background:var(--surface);border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:500;cursor:pointer;display:inline-flex;gap:6px;align-items:center;white-space:nowrap}
+.pill:hover{border-color:var(--muted)}
+.pill[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pill svg{width:16px;height:16px}
+.gsearch{position:relative;max-width:520px;width:100%;justify-self:center}
+.search{width:100%;border:1px solid var(--rule);background:var(--surface);border-radius:10px;padding:10px 14px 10px 38px;font-size:.95rem;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23808793' stroke-width='2' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:12px center}
+.search::placeholder{color:var(--muted)}
+.gres{position:absolute;left:0;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:var(--shadow);list-style:none;margin:0;padding:6px;max-height:min(70vh,460px);overflow:auto}
+.gres li a{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:9px 12px;border-radius:8px;text-decoration:none}
+.gres li a .k{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.gres li a .t{min-width:0}
+.gres li a .t b{font-weight:600}
+.gres li a .t span{color:var(--muted)}
+.gres li[aria-selected="true"] a,.gres li a:hover{background:var(--accent-soft)}
+.gres .none{padding:12px;color:var(--muted)}
+@media (max-width:720px){
+  .mast-in{grid-template-columns:minmax(0,1fr) auto;row-gap:10px}
+  .gsearch{grid-column:1/-1;grid-row:2;max-width:none}
+  .seg-label:not(.sub){display:none}
+}
+@media (max-width:420px){#edit-toggle span{display:none}#edit-toggle{padding:7px 10px}}
+
+main{padding-block:28px 72px;min-height:60vh}
+.status{border:1px solid var(--rule);background:var(--surface);border-radius:12px;padding:18px 20px;color:var(--muted);max-width:640px}
+.status strong{color:var(--ink);display:block;font-weight:600;margin-bottom:4px}
+
+/* Buttons */
+.btn{border:1px solid var(--rule);background:var(--surface);border-radius:8px;padding:9px 16px;font-weight:500;cursor:pointer;font-size:.92rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--muted)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,var(--rule))}
+.btn.danger.solid{background:var(--danger);color:var(--surface);border-color:var(--danger)}
+.btn.ghost{background:transparent}
+.btn.small{padding:6px 12px;font-size:.85rem}
+.btn:disabled{opacity:.55;cursor:default}
+.linkbtn{background:none;border:none;padding:2px 4px;color:var(--muted);font-size:.8rem;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.linkbtn:hover{color:var(--ink)}
+.linkbtn.del:hover{color:var(--danger)}
+.edit-bar{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Home */
+.hero{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 24px;margin-bottom:28px}
+.hero p.lede{color:var(--muted);margin:10px 0 0;max-width:60ch}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-bottom:8px}
+.toolbar .search{max-width:380px;flex:1 1 240px}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:10px;padding:3px;background:var(--surface)}
+.seg button{border:none;background:none;padding:6px 14px;border-radius:7px;cursor:pointer;font-size:.88rem;color:var(--muted);font-weight:500}
+.seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink)}
+.seg-label{font-size:.8rem;color:var(--muted)}
+.index{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) 5rem minmax(0,1.2fr) minmax(0,1.1fr);gap:16px;align-items:baseline}
+.brow .c.rk{color:var(--ink);font-size:.88rem}
+.cols.head{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:14px 0 8px;border-bottom:1px solid var(--ink)}
+.group{scroll-margin-top:calc(var(--head-h) + 12px)}
+.group-h{font-family:var(--font-display);font-style:italic;font-size:1.9rem;color:var(--accent);padding:22px 0 4px;line-height:1}
+.group-h small{font-family:var(--font-body);font-style:normal;font-size:.8rem;color:var(--muted);margin-left:10px;letter-spacing:.02em}
+.brows{list-style:none;margin:0;padding:0}
+.brow{border-bottom:1px solid var(--rule);padding:14px 0}
+.bname{font-family:var(--font-display);font-size:1.4rem;line-height:1.2;text-decoration:none;font-weight:500}
+.bname:hover{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.bcount{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
+.brow .c{color:var(--muted);font-size:.93rem;min-width:0}
+.brow .c.yr{color:var(--ink)}
+@media (max-width:720px){
+  .cols{grid-template-columns:minmax(0,1fr);gap:2px}
+  .cols.head{display:none}
+  .brow .c{font-size:.88rem}
+  .brow .c.yr::before{content:"Est. "}
+  .brow .meta-m{display:flex;flex-wrap:wrap;gap:2px 12px}
+}
+@media (min-width:721px){.brow .meta-m{display:contents}}
+.rail{position:sticky;top:calc(var(--head-h) + 16px);display:flex;flex-direction:column;align-items:center;max-height:calc(100vh - var(--head-h) - 32px);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;padding:6px 2px;border-radius:999px;background:var(--surface);border:1px solid var(--rule);min-width:30px}
+.rail-i{border:none;background:none;padding:0 4px;font-size:.72rem;line-height:1.5;font-weight:600;color:var(--accent);cursor:pointer;flex:0 1 auto;min-height:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rail-i.off{color:var(--rule);cursor:default}
+.rail-i.flag{font-size:1rem;line-height:1.45}
+.bubble{position:fixed;z-index:30;pointer-events:none;background:var(--ink);color:var(--bg);font-family:var(--font-display);font-size:1.5rem;padding:8px 16px;border-radius:10px;transform:translate(-100%,-50%);box-shadow:var(--shadow);white-space:nowrap}
+
+/* Brand page */
+.crumbs{font-size:.88rem;color:var(--muted);margin-bottom:22px;display:flex;flex-wrap:wrap;gap:6px}
+.crumbs a{text-decoration:none;color:var(--muted)}
+.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.bhead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--rule)}
+.bhead h1{margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:0}
+.facts div{min-width:0}
+.facts dt{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.facts dd{margin:2px 0 0;font-size:1.02rem}
+.prose{max-width:66ch;margin-top:22px}
+.prose p{margin:0 0 .9em}
+.empty-note{color:var(--muted);font-style:italic;margin:.4em 0}
+@media (max-width:720px){.bhead{grid-template-columns:minmax(0,1fr)}}
+.fakes-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;margin:28px 0;padding:22px 26px;border-radius:14px;background:var(--accent);color:var(--accent-ink);text-decoration:none}
+.fakes-card .eyebrow{color:inherit;opacity:.75}
+.fakes-card h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:6px 0 4px}
+.fakes-card p{margin:0;opacity:.85;font-size:.92rem}
+.fakes-card .arrow{font-size:1.8rem;font-family:var(--font-display);transition:transform .2s}
+.fakes-card:hover .arrow{transform:translateX(4px)}
+.section-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin:36px 0 14px}
+.twrap{overflow-x:auto;border-top:1px solid var(--ink);-webkit-overflow-scrolling:touch}
+table.wt{border-collapse:collapse;width:100%;min-width:720px;font-size:.92rem}
+.wt th{text-align:left;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:12px 14px 10px 0;white-space:nowrap;border-bottom:1px solid var(--rule)}
+.wt td{padding:13px 14px 13px 0;border-bottom:1px solid var(--rule);vertical-align:baseline;color:var(--muted)}
+.wt td:first-child,.wt th:first-child{position:sticky;left:0;background:var(--bg);min-width:190px;padding-right:18px}
+.wt td.n{color:var(--ink)}
+.wt a{font-family:var(--font-display);font-size:1.15rem;text-decoration:none;color:var(--ink)}
+.wt a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.wt .aka{display:block;font-size:.8rem;color:var(--muted);font-family:var(--font-body)}
+
+/* Fakes page */
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0 24px}
+.tab{border:1px solid var(--rule);background:var(--surface);border-radius:12px;padding:12px 18px;cursor:pointer;text-align:left;min-width:150px}
+.tab b{display:block;font-family:var(--font-display);font-size:1.25rem;font-weight:500}
+.tab span{font-size:.82rem;color:var(--muted)}
+.tab[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.tips{list-style:none;margin:0;padding:0;max-width:72ch;counter-reset:tip}
+.tips li{display:grid;grid-template-columns:2rem minmax(0,1fr) auto;gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--rule);counter-increment:tip}
+.tips li::before{content:counter(tip);font-family:var(--font-display);font-style:italic;color:var(--accent);font-size:1.15rem;line-height:1.4}
+.tips .acts{display:flex;gap:2px;align-self:start}
+.add-row{margin-top:14px}
+.pc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 40px}
+.pc-h{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-family:var(--font-body);font-weight:600;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--ink)}
+.tips.pc li::before{content:"+";font-style:normal;font-family:var(--font-body);font-weight:600}
+.tips.pc.con li::before{content:"–";color:var(--danger)}
+@media (max-width:720px){.pc-grid{grid-template-columns:minmax(0,1fr)}}
+.wt tr.grow td{padding:18px 0 4px;border-bottom:1px solid var(--rule)}
+.wt tr.grow{scroll-margin-top:calc(var(--head-h) + 12px)}
+.wt .group-h{display:inline-block;padding:0;font-size:1.5rem}
+.drag-hint{font-size:.85rem;color:var(--muted);margin:10px 0 0}
+.brow.draggable{position:relative;padding-left:34px}
+.drag{position:absolute;left:0;top:12px;width:28px;height:32px;border:none;background:none;color:var(--muted);font-size:1.1rem;cursor:grab;touch-action:none;border-radius:6px}
+.drag:hover{background:var(--accent-soft);color:var(--ink)}
+.dragging{opacity:.35}
+.ghost{position:fixed;z-index:40;pointer-events:none;background:var(--surface);box-shadow:var(--shadow);border-radius:10px;border:1px solid var(--accent);list-style:none;margin:0;opacity:.95}
+.group.drop-on{background:var(--accent-soft);border-radius:12px;outline:2px dashed var(--accent);outline-offset:4px}
+.drop-empty{color:var(--muted);font-style:italic;margin:6px 0 0;padding:14px;border:1.5px dashed var(--rule);border-radius:10px}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:18px;align-items:start}
+.tier{border:1px solid var(--rule);border-radius:14px;background:var(--surface);overflow:hidden;scroll-margin-top:calc(var(--head-h) + 12px)}
+.tier-h{background:var(--accent);color:var(--accent-ink);padding:12px 18px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.tier-h h2{font-size:1.45rem;color:inherit}
+.tier-h span{font-size:.8rem;opacity:.85}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;padding:14px}
+.tile{position:relative;display:flex;align-items:center;justify-content:center;min-height:58px;padding:8px 10px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);text-align:center}
+.tile a{font-family:var(--font-display);font-size:1.02rem;line-height:1.15;text-decoration:none;color:var(--ink);overflow-wrap:anywhere}
+.tile a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.tile.draggable{padding-left:30px}
+.tile .drag{top:50%;transform:translateY(-50%);left:2px;height:28px;width:24px}
+.tier .drop-empty{margin:14px}
+.tier .more{display:block;margin:0 14px 14px}
+.tier.drop-on{outline-offset:-2px}
+.subsort{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px;margin-top:8px}
+.photo{margin:0;min-width:0}
+.photo .frame{aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--accent-soft);border:1px solid var(--rule);display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;padding:0;cursor:zoom-in}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo figcaption{font-size:.85rem;color:var(--muted);margin-top:6px}
+.photo .acts{display:flex;gap:4px;flex-wrap:wrap;margin-top:2px}
+.slot-empty{aspect-ratio:4/3;border-radius:10px;border:1.5px dashed var(--rule);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:.85rem;text-align:center;padding:12px;width:100%;background:transparent}
+button.slot-empty{cursor:pointer}
+button.slot-empty:hover{border-color:var(--accent);color:var(--accent)}
+
+/* Watch page */
+.whead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+.whead.nophoto{grid-template-columns:minmax(0,1fr)}
+.whead h1{margin:8px 0 18px}
+.specs{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);margin:0;border-top:1px solid var(--ink)}
+.specs dt,.specs dd{padding:10px 0;border-bottom:1px solid var(--rule);margin:0}
+.specs dt{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:13px}
+.specs dd{min-width:0}
+.specs dd.blank{color:var(--muted)}
+.mainphoto .frame{aspect-ratio:1/1}
+.mainphoto .slot-empty{aspect-ratio:1/1}
+@media (max-width:720px){.whead{grid-template-columns:minmax(0,1fr)}.specs{grid-template-columns:minmax(0,8.5rem) minmax(0,1fr)}}
+.gens{display:grid;gap:22px}
+.gen{border:1px solid var(--rule);border-radius:14px;padding:20px 22px;background:var(--surface)}
+.gen header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline}
+.gen .yrs{color:var(--muted);font-size:.9rem}
+.gen .notes{margin:8px 0 0;max-width:70ch}
+.gen .photos{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+@media (max-width:560px){.gen .photos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.slot-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+.backlink{display:inline-block;margin-top:36px;color:var(--accent);font-weight:500}
+
+/* Footer */
+footer{border-top:1px solid var(--rule);padding-block:24px 40px;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+
+/* Modal + toast */
+.mback{position:fixed;inset:0;z-index:50;background:rgba(10,14,20,.45);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:max(24px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 24px max(16px,env(safe-area-inset-left,0px))}
+.modal{background:var(--surface);border-radius:16px;box-shadow:var(--shadow);width:100%;max-width:560px;padding:24px;margin-top:4vh}
+.modal h2{font-size:1.6rem;margin-bottom:6px}
+.modal .intro{color:var(--muted);margin:0 0 14px;font-size:.92rem}
+.fgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 14px;margin-top:14px}
+.fgrid .full{grid-column:1/-1}
+@media (max-width:480px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+.fld label{display:block;font-size:.8rem;font-weight:600;margin-bottom:4px;color:var(--muted)}
+.fld input,.fld textarea,.fld select{width:100%;border:1px solid var(--rule);border-radius:8px;padding:9px 11px;background:var(--bg)}
+.fld textarea{min-height:110px;resize:vertical;line-height:1.5}
+.ferr{color:var(--danger);font-size:.88rem;margin:12px 0 0}
+.mact{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}
+.frow input{width:100%;border:1px solid var(--rule);border-radius:8px;padding:8px 10px;background:var(--bg)}
+.lightbox .modal{max-width:min(1100px,100%);padding:14px}
+.lightbox img{width:100%;max-height:78vh;object-fit:contain;border-radius:10px;background:var(--bg)}
+.lightbox p{margin:10px 4px 0;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:.9rem;box-shadow:var(--shadow);max-width:calc(100% - 32px)}
+.toast.err{background:var(--danger);color:var(--surface)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<header class="mast" id="mast">
+  <div class="wrap mast-in">
+    <a class="logo" href="#">Watch <em>Journal</em></a>
+    <div class="gsearch">
+      <input id="gq" class="search" type="search" placeholder="Search brands and watches" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="gres" aria-label="Search the whole journal">
+      <ul id="gres" class="gres" role="listbox" hidden></ul>
+    </div>
+    <div class="tools">
+      <button id="edit-toggle" class="pill" aria-pressed="false" aria-label="Edit mode" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        <span>Edit mode</span>
+      </button>
+      <button id="theme-toggle" class="pill" aria-label="Switch between light and dark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="app" class="wrap" aria-live="polite">
+  <div class="status"><strong>Opening your journal…</strong>Your brands and watches will appear here in a moment.</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Your personal luxury watch research journal. Prices are approximate new retail in US dollars.</span>
+    <span class="edit-bar">
+      <button class="btn small" data-act="export">Download backup</button>
+      <button class="btn small" data-act="import" id="import-btn" hidden>Restore from backup</button>
+    </span>
+  </div>
+</footer>
+
+<input type="file" id="file-in" accept="image/*" hidden>
+<input type="file" id="import-in" accept="application/json,.json" hidden>
+<div id="bubble" class="bubble" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+(() => {
+"use strict";
+
+/* ---------- constants ---------- */
+const DEFAULT_FIELDS = [
+  {key:"caseDiameter", label:"Case diameter"},
+  {key:"caseMaterial", label:"Case material"},
+  {key:"movement", label:"Movement"},
+  {key:"waterResistance", label:"Water resistance"},
+  {key:"crystal", label:"Crystal"},
+  {key:"bracelet", label:"Bracelet / strap"}
+];
+const ERAS = [{key:"vintage", name:"Vintage"}, {key:"old", name:"Old"}, {key:"modern", name:"Modern"}];
+/* Ranks follow watch-rankings.com, highest first */
+const RANKS = [
+  {key:"ultra", name:"Ultra Luxury", short:"U", stars:5, band:"Over $40,000", lo:40000, hi:null},
+  {key:"high", name:"High-End Luxury", short:"H", stars:4, band:"$10,000 – $40,000", lo:10000, hi:40000},
+  {key:"luxury", name:"Luxury", short:"L", stars:3, band:"$5,000 – $10,000", lo:5000, hi:10000},
+  {key:"basic", name:"Basic Luxury", short:"B", stars:2, band:"$1,500 – $5,000", lo:1500, hi:5000},
+  {key:"entry", name:"Entry Luxury", short:"E", stars:1, band:"$500 – $1,500", lo:500, hi:1500},
+  {key:"watches", name:"Watches", short:"W", stars:0, band:"Under $500", lo:null, hi:500}
+];
+const rankOf = k => RANKS.find(r => r.key === k);
+const rankName = k => RANKS.find(r => r.key === k)?.name || "";
+const SLOTS = [{key:"front", label:"Front of case"}, {key:"back", label:"Case back"}, {key:"strap", label:"Strap / bracelet"}];
+const FLAGS = {"switzerland":"CH","germany":"DE","japan":"JP","france":"FR","united kingdom":"GB","england":"GB","italy":"IT","united states":"US","usa":"US","austria":"AT","denmark":"DK","sweden":"SE","netherlands":"NL","finland":"FI","russia":"RU","china":"CN","belgium":"BE","spain":"ES","monaco":"MC","hong kong":"HK","australia":"AU","canada":"CA","czech republic":"CZ","norway":"NO","poland":"PL","singapore":"SG","south korea":"KR","india":"IN","ireland":"IE","portugal":"PT"};
+
+/* ---------- state ---------- */
+const S = {
+  db:null, assets:null, downloads:null,
+  brands:new Map(), watches:new Map(), fields:DEFAULT_FIELDS,
+  got:{brands:false, watches:false}, status:"connecting",
+  canEdit:false, edit:false,
+  homeSort:"name", homeQ:"", brandQ:"", brandSort:"name", fakesEra:{},
+  pendingPhoto:null
+};
+const app = document.getElementById("app");
+const lsGet = k => { try { return localStorage.getItem(k); } catch { return null; } };
+const lsSet = (k,v) => { try { localStorage.setItem(k,v); } catch {} };
+S.homeSort = lsGet("wj-sort") || "name";
+S.homeSub = lsGet("wj-sub2") || "rank";
+S.homeView = lsGet("wj-view") || "list";
+S.boardOpen = new Set();
+
+/* ---------- helpers ---------- */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
+const tokens = q => norm(q).split(" ").filter(Boolean);
+const matchAll = (hay, toks) => toks.every(t => hay.includes(t));
+const num = v => { const n = Number(v); return v === "" || v == null || !isFinite(n) ? null : n; };
+const byName = (a,b) => a.name.localeCompare(b.name, "en", {sensitivity:"base"});
+const paras = t => String(t||"").trim().split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("");
+const inline = t => esc(t).replace(/\n/g,"<br>");
+const slug = s => norm(s).replace(/ /g,"-").slice(0,60) || "item";
+const blob = id => "/_blob/" + encodeURIComponent(id);
+const origin = b => [b.city, b.country].filter(Boolean).join(", ");
+const money = n => n >= 1e6 ? "$" + (n/1e6).toLocaleString("en-US",{maximumFractionDigits:1}) + "M" : "$" + n.toLocaleString("en-US");
+function priceText(b){
+  const lo = num(b.priceLow), hi = num(b.priceHigh);
+  if (lo && hi) return `${money(lo)} – ${money(hi)}`;
+  if (lo) return `From ${money(lo)}`;
+  if (hi) return `Up to ${money(hi)}`;
+  return "";
+}
+function bounds(b){ return {v: num(b?.eraBounds?.vintageEnd) ?? 1980, m: num(b?.eraBounds?.modernStart) ?? 2005}; }
+function eraRange(b, key){ const {v,m} = bounds(b); return key==="vintage" ? `Before ${v}` : key==="old" ? `${v} – ${m}` : `After ${m}`; }
+function uniqueId(base, map){ let id = base, i = 2; while (map.has(id)) id = `${base}-${i++}`; return id; }
+const watchesOf = bid => [...S.watches.values()].filter(w => w.brandId === bid);
+function flag(country){
+  const code = FLAGS[norm(country)];
+  if (!code) return null;
+  return String.fromCodePoint(...[...code].map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
+}
+
+let toastT;
+function toast(msg, err){
+  const t = document.getElementById("toast");
+  t.textContent = msg; t.className = "toast" + (err ? " err" : ""); t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, err ? 5000 : 2600);
+}
+function errMsg(e){
+  const c = e?.code;
+  if (c === "invalid_argument") return "That change wasn't saved. You may not have permission to edit this journal.";
+  if (c === "quota_exceeded" || c === "quota_or_state") return "The journal's storage is full. Delete some entries or photos, then try again.";
+  if (c === "too_large") return "That photo is too large. Use one under 20 MB.";
+  if (c === "unsupported_type") return "That file type isn't supported. Use a JPG, PNG or WebP photo.";
+  if (c === "rate_limited" || c === "resource_exhausted") return "Too many changes at once. Wait a moment and try again.";
+  return "Couldn't save. Check your connection and try again.";
+}
+
+/* ---------- writes (one at a time per document) ---------- */
+const chains = {};
+function write(path, data){
+  if (!S.db) { toast("Your journal isn't connected, so changes can't be saved.", true); return Promise.reject({code:"none"}); }
+  const run = () => data === null ? S.db.doc(path).delete() : S.db.doc(path).set(data);
+  const p = (chains[path] || Promise.resolve()).catch(() => {}).then(run);
+  chains[path] = p;
+  return p.catch(e => { toast(errMsg(e), true); throw e; });
+}
+function plain(obj){ const d = structuredClone(obj); delete d.id; return d; }
+async function mutate(kind, id, fn){
+  const map = kind === "brand" ? S.brands : S.watches;
+  const cur = map.get(id); if (!cur) return;
+  const d = plain(cur); fn(d); d.updatedAt = Date.now();
+  await write((kind === "brand" ? "brands/" : "watches/") + id, d);
+}
+
+/* ---------- routing ---------- */
+function route(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  for (const v of ["brand","fakes","watch"]) if (h.startsWith(v + "-")) return {v, id:h.slice(v.length + 1)};
+  return {v:"home"};
+}
+let lastRouteKey = "";
+window.addEventListener("hashchange", () => { closeGlobal(); render(true); });
+
+/* ---------- render ---------- */
+function render(navigated){
+  const r = route(), key = r.v + ":" + (r.id || "");
+  const changed = navigated || key !== lastRouteKey;
+  if (changed && key !== lastRouteKey) { S.brandQ = ""; }
+  lastRouteKey = key;
+  const a = document.activeElement;
+  const fid = a && a.id && app.contains(a) ? a.id : null;
+  const sel = fid && "selectionStart" in a ? a.selectionStart : null;
+  document.body.classList.toggle("editing", S.edit);
+  document.getElementById("import-btn").hidden = !S.edit;
+
+  let html;
+  if (S.status === "nodb") html = statusBox("Sign in to open your journal", "This journal saves to your claude.ai account. Open it while signed in to claude.ai to see and edit your brands and watches.");
+  else if (!(S.got.brands && S.got.watches)) html = S.status === "slow"
+      ? statusBox("Can't reach your journal yet", "Check your internet connection. The page keeps trying and will fill in as soon as it connects.")
+      : statusBox("Opening your journal…", "Your brands and watches will appear here in a moment.");
+  else if (r.v === "brand") html = viewBrand(r.id);
+  else if (r.v === "fakes") html = viewFakes(r.id);
+  else if (r.v === "watch") html = viewWatch(r.id);
+  else html = viewHome();
+  app.innerHTML = html;
+  if (r.v === "home" && S.got.brands) renderBrandList();
+  if (r.v === "brand" && S.brands.has(r.id)) renderWatchTable(r.id);
+  if (changed) window.scrollTo(0,0);
+  if (fid) { const el = document.getElementById(fid); if (el) { el.focus({preventScroll:true}); try { if (sel != null) el.setSelectionRange(sel, sel); } catch {} } }
+  document.title = titleFor(r);
+}
+function titleFor(r){
+  const b = S.brands.get(r.id), w = S.watches.get(r.id);
+  if (r.v === "brand" && b) return b.name + " · Watch Research Journal";
+  if (r.v === "fakes" && b) return "Spotting fake " + b.name + " · Watch Research Journal";
+  if (r.v === "watch" && w) return w.name + " · Watch Research Journal";
+  return "Watch Research Journal";
+}
+const statusBox = (t, m) => `<div class="status"><strong>${esc(t)}</strong>${esc(m)}</div>`;
+const notFound = what => `<nav class="crumbs"><a href="#">All brands</a></nav>${statusBox(what + " not found", "It may have been deleted. Go back to all brands to keep browsing.")}`;
+
+/* ---------- home ---------- */
+function viewHome(){
+  const n = S.brands.size, wn = S.watches.size;
+  return `
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Personal reference</p>
+      <h1>Watch brands</h1>
+      <p class="lede num">${n} ${n===1?"brand":"brands"} · ${wn} ${wn===1?"watch":"watches"} in your journal</p>
+    </div>
+    ${S.edit ? `<button class="btn primary" data-act="brand-add">+ Add brand</button>` : ""}
+  </div>
+  <div class="toolbar">
+    <input id="brand-search" class="search" type="search" placeholder="Search brands, cities or countries" value="${esc(S.homeQ)}" autocomplete="off" aria-label="Search brands">
+    <span class="seg-label">Sort by</span>
+    <div class="seg" role="group" aria-label="Sort brands">
+      ${[["name","Name"],["year","Year founded"],["country","Country"],["rank","Ranking"],["pop","Popularity"]].map(([k,l]) => `<button data-act="home-sort" data-k="${k}" aria-pressed="${S.homeSort===k}">${l}</button>`).join("")}
+    </div>
+    ${S.homeSort === "rank" ? `<span class="subsort"><span class="seg-label sub">View</span>
+    <span class="seg" role="group" aria-label="Ranking view">
+      ${[["list","List"],["board","Board"]].map(([k,l]) => `<button data-act="home-view" data-k="${k}" aria-pressed="${S.homeView===k}">${l}</button>`).join("")}
+    </span></span>` : ""}
+    ${S.homeSort === "rank" ? `<span class="subsort"><span class="seg-label sub">Within each rank</span>
+    <span class="seg" role="group" aria-label="Sort within each rank">
+      ${[["rank","Rank order"],["pop","Popularity"],["name","Name"],["year","Year founded"],["country","Country"]].map(([k,l]) => `<button data-act="home-sub" data-k="${k}" aria-pressed="${S.homeSub===k}">${l}</button>`).join("")}
+    </span></span>` : ""}
+  </div>
+  <div class="index">
+    <div id="brand-list"></div>
+    <nav class="rail" id="rail" aria-label="Jump to section"></nav>
+  </div>`;
+}
+/* rank order: standouts (hearts) first, then more stars, then A to Z */
+/* popularity: 1–10 score, highest first, unscored last, then A to Z */
+const popCmp = (a,b) => (num(b.popularity) ?? 0) - (num(a.popularity) ?? 0) || byName(a,b);
+const rankCmp = (a,b) => (b.heart ? 1 : 0) - (a.heart ? 1 : 0) || (num(b.stars) ?? -1) - (num(a.stars) ?? -1) || byName(a,b);
+function brandCmp(mode){
+  if (mode === "rank") return rankCmp;
+  if (mode === "pop") return popCmp;
+  if (mode === "year") return (a,b) => (num(a.founded) ?? 9999) - (num(b.founded) ?? 9999) || byName(a,b);
+  if (mode === "country") return (a,b) => (a.country||"~").localeCompare(b.country||"~") || byName(a,b);
+  return byName;
+}
+/* rail: groups carry .id and .key; a "universe" lists every stop the rail shows, in order */
+function railHtml(groups, universe){
+  const stops = universe || groups.map(g => ({key:g.key, label:g.label, title:g.title, isFlag:g.isFlag}));
+  return stops.map((s, si) => {
+    let g = groups.find(x => x.key === s.key); const exact = !!g;
+    if (!g) { for (let j = si + 1; j < stops.length && !g; j++) g = groups.find(x => x.key === stops[j].key); g = g || groups[groups.length - 1]; }
+    return `<button class="rail-i${s.isFlag ? " flag" : ""}${exact ? "" : " off"}" data-g="${g.id}" data-t="${esc(s.title)}" title="${esc(s.title)}" ${exact ? "" : 'tabindex="-1"'} aria-label="Jump to ${esc(s.title)}">${esc(s.label)}</button>`;
+  }).join("");
+}
+const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").map(L => ({key:L, label:L, title:L}));
+function homeGroups(list){
+  const sort = S.homeSort, groups = [], at = new Map();
+  const put = (key, title, label, item, isFlag) => {
+    if (!at.has(key)) { const g = {key, title, label, items:[], isFlag}; at.set(key, g); groups.push(g); }
+    if (item) at.get(key).items.push(item);
+  };
+  if (sort === "pop") {
+    list.sort(popCmp);
+    for (const b of list) {
+      const p = num(b.popularity);
+      if (p == null) put("zz", "Not scored yet", "?", b);
+      else put("p" + String(p).padStart(2, "0"), `Popularity ${p} / 10`, String(p), b);
+    }
+  } else if (sort === "rank") {
+    list.sort(brandCmp(S.homeSub));
+    RANKS.forEach(r => {
+      if (S.edit) put(r.key, r.name, r.short, null);   // empty ranks stay visible as drop targets while editing
+      for (const b of list) if (b.rank === r.key) put(r.key, r.name, r.short, b);
+    });
+    for (const b of list) if (!rankName(b.rank)) put("zz", "Not ranked yet", "?", b);
+    groups.forEach(g => { const r = rankOf(g.key); if (r) { g.band = r.band; g.rank = r.key; } });
+  } else if (sort === "year") {
+    list.sort((a,b) => (num(a.founded) ?? 9999) - (num(b.founded) ?? 9999) || byName(a,b));
+    for (const b of list) {
+      const y = num(b.founded);
+      if (y == null) put("zz", "Year unknown", "?", b);
+      else if (y < 1800) put("c" + Math.floor(y/100), Math.floor(y/100) + "00s", Math.floor(y/100) + "00s", b);
+      else { const d = Math.floor(y/10)*10; put("d" + d, d + "s", d + "s", b); }
+    }
+  } else if (sort === "country") {
+    list.sort((a,b) => (a.country||"~").localeCompare(b.country||"~") || byName(a,b));
+    for (const b of list) {
+      const c = (b.country||"").trim();
+      put(c ? "k" + norm(c) : "zz", c || "Country unknown", flag(c) || (c ? c.slice(0,2).toUpperCase() : "?"), b, !!flag(c));
+    }
+  } else {
+    list.sort(byName);
+    for (const b of list) {
+      const ch = norm(b.name).charAt(0).toUpperCase();
+      const k = /[A-Z]/.test(ch) ? ch : "#";
+      put(k, k, k, b);
+    }
+  }
+  return groups;
+}
+/* Board view: one box per rank, brand tiles inside (like a tier chart) */
+const BOARD_LIMIT = 30;
+function renderBoard(box, rail, groups, canDrag){
+  box.innerHTML = `
+    ${canDrag ? `<p class="drag-hint">Drag a tile into another box to move the brand, or tap its handle <span aria-hidden="true">⠿</span> to pick a rank.</p>` : ""}
+    <div class="board">${groups.map((g,i) => {
+      const open = S.boardOpen.has(g.key) || g.items.length <= BOARD_LIMIT;
+      const shown = open ? g.items : g.items.slice(0, BOARD_LIMIT);
+      return `<section class="group tier tier-${esc(g.key)}" id="g-${i}"${g.rank ? ` data-rank="${g.rank}"` : ""}>
+        <header class="tier-h"><h2>${esc(g.title)}</h2><span class="num">${g.items.length} ${g.items.length === 1 ? "brand" : "brands"}${g.band ? " · " + esc(g.band) : ""}</span></header>
+        ${g.items.length ? `<div class="tiles">${shown.map(b => `<div class="tile${canDrag ? " draggable" : ""}">
+            ${canDrag ? `<button class="drag" data-drag="${esc(b.id)}" aria-label="Move ${esc(b.name)} to another rank">⠿</button>` : ""}
+            <a href="#brand-${esc(b.id)}">${esc(b.name)}</a></div>`).join("")}</div>` : `<p class="drop-empty">No brands in this rank.${canDrag ? " Drop one here." : ""}</p>`}
+        ${g.items.length > BOARD_LIMIT ? `<button class="linkbtn more" data-act="board-more" data-k="${esc(g.key)}">${open ? "Show fewer" : `Show all ${g.items.length}`}</button>` : ""}
+      </section>`; }).join("")}</div>`;
+  groups.forEach((g,i) => g.id = "g-" + i);
+  rail.innerHTML = railHtml(groups, null); rail.hidden = false;
+}
+function renderBrandList(){
+  const box = document.getElementById("brand-list"), rail = document.getElementById("rail");
+  if (!box) return;
+  const toks = tokens(S.homeQ);
+  const list = [...S.brands.values()].filter(b => !toks.length || matchAll(norm([b.name, b.city, b.country, b.founded].join(" ")), toks));
+  if (!S.brands.size) {
+    box.innerHTML = statusBox("Your journal is empty", S.canEdit ? "Turn on Edit mode at the top of the page, then choose Add brand to start your list." : "Brands will appear here once they're added.");
+    rail.hidden = true; return;
+  }
+  if (!list.length) { box.innerHTML = `<p class="empty-note">No brands match “${esc(S.homeQ)}”.</p>`; rail.hidden = true; return; }
+  const groups = homeGroups(list);
+  const counts = new Map(); for (const w of S.watches.values()) counts.set(w.brandId, (counts.get(w.brandId)||0) + 1);
+  const canDrag = S.edit && S.homeSort === "rank";
+  if (S.homeSort === "rank" && S.homeView === "board") { renderBoard(box, rail, groups, canDrag); return; }
+  box.innerHTML = `
+    ${canDrag ? `<p class="drag-hint">Drag a brand by its handle <span aria-hidden="true">⠿</span> into another rank to move it, or tap the handle to pick a rank.</p>` : ""}
+    <div class="cols head"><span>Brand</span><span>${S.homeSort === "rank" ? "Place" : "Rank"}</span><span>Founded</span><span>From</span><span>Price range (new)</span></div>
+    ${groups.map((g,i) => `
+      <section class="group" id="g-${i}"${g.rank ? ` data-rank="${g.rank}"` : ""}>
+        <h2 class="group-h">${esc(g.title)}<small>${g.items.length}${g.band ? " · " + esc(g.band) : ""}</small></h2>
+        ${g.items.length ? "" : `<p class="drop-empty">No brands in this rank. Drop one here.</p>`}
+        <ul class="brows">${g.items.map((b, bi) => {
+          const c = counts.get(b.id) || 0;
+          const stars = num(b.stars) ? " " + "★".repeat(b.stars) : "";
+          const rankCell = S.homeSort === "rank" ? `#${bi + 1} in ${rankName(b.rank) || "unranked"}` : (rankName(b.rank) ? rankName(b.rank) + stars : "Not ranked");
+          return `<li class="brow cols${canDrag ? " draggable" : ""}">
+            ${canDrag ? `<button class="drag" data-drag="${esc(b.id)}" aria-label="Move ${esc(b.name)} to another rank">⠿</button>` : ""}
+            <div><a class="bname" href="#brand-${esc(b.id)}">${esc(b.name)}</a><span class="bcount">${c} ${c===1?"watch":"watches"}${num(b.popularity) != null ? " · popularity " + esc(b.popularity) + "/10" : ""}</span></div>
+            <span class="meta-m">
+              <span class="c rk">${esc(rankCell)}</span>
+              <span class="c yr num">${esc(b.founded ?? "")}</span>
+              <span class="c">${esc(origin(b))}</span>
+              <span class="c num">${esc(priceText(b))}</span>
+            </span>
+          </li>`;}).join("")}
+        </ul>
+      </section>`).join("")}`;
+  groups.forEach((g,i) => g.id = "g-" + i);
+  let universe = null;
+  if (S.homeSort === "name") universe = [...LETTERS, ...(groups.some(g => g.key === "#") ? [{key:"#", label:"#", title:"#"}] : [])];
+  if (S.homeSort === "rank") universe = [...RANKS.map(r => ({key:r.key, label:r.short, title:r.name})), ...(groups.some(g => g.key === "zz") ? [{key:"zz", label:"?", title:"Not ranked yet"}] : [])];
+  rail.innerHTML = railHtml(groups, universe); rail.hidden = false;
+}
+
+/* drag a brand into another rank (Ranking sort, Edit mode) */
+let drag = null;
+function dropTarget(x, y){ const el = document.elementFromPoint(x, y); return el?.closest?.(".group[data-rank]") || null; }
+function moveBrandToRank(id, rankKey){
+  const b = S.brands.get(id), r = rankOf(rankKey); if (!b || !r || b.rank === rankKey) return;
+  mutate("brand", id, d => {
+    const old = rankOf(d.rank);   // price follows the rank's band unless it was customised
+    if (!old || ((d.priceLow ?? null) === old.lo && (d.priceHigh ?? null) === old.hi)) { d.priceLow = r.lo; d.priceHigh = r.hi; }
+    d.rank = r.key; d.stars = r.stars;
+  }).then(() => toast(`Moved ${b.name} to ${r.name}`)).catch(() => {});
+}
+function pickRank(id){
+  const b = S.brands.get(id); if (!b) return;
+  openForm({title:`Move ${b.name}`, fields:[{id:"rank", label:"Rank", type:"select", value:b.rank || "", options:RANKS.map(r => ({value:r.key, label:`${r.name} (${r.band})`}))}],
+    submit:"Move", onSubmit: async v => { if (v.rank && v.rank !== b.rank) moveBrandToRank(id, v.rank); }});
+}
+app.addEventListener("pointerdown", e => {
+  const h = e.target.closest("[data-drag]"); if (!h || e.button > 0) return;
+  e.preventDefault();
+  const row = h.closest(".brow, .tile"), rect = row.getBoundingClientRect();
+  drag = {id:h.dataset.drag, row, ghost:null, x0:e.clientX, y0:e.clientY, offY:e.clientY - rect.top, left:rect.left, width:rect.width, target:null, moved:false, auto:0, lastY:e.clientY, lastX:e.clientX};
+  try { h.setPointerCapture(e.pointerId); } catch {}
+});
+function dragAutoScroll(){
+  if (!drag || !drag.moved) return;
+  const y = drag.lastY, top = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--head-h")) || 72) + 40, bottom = innerHeight - 50;
+  const v = y < top ? -Math.min(24, (top - y) / 2 + 4) : y > bottom ? Math.min(24, (y - bottom) / 2 + 4) : 0;
+  if (v) { scrollBy(0, v); dragOver(drag.lastX, drag.lastY); }
+  drag.auto = requestAnimationFrame(dragAutoScroll);
+}
+function dragOver(x, y){
+  const t = dropTarget(x, y);
+  if (t !== drag.target) { drag.target?.classList.remove("drop-on"); drag.target = t; t?.classList.add("drop-on"); }
+}
+app.addEventListener("pointermove", e => {
+  if (!drag) return;
+  drag.lastX = e.clientX; drag.lastY = e.clientY;
+  if (!drag.moved) {
+    if (Math.abs(e.clientX - drag.x0) + Math.abs(e.clientY - drag.y0) < 6) return;
+    drag.moved = true;
+    const g = drag.row.cloneNode(true); g.classList.add("ghost"); g.style.width = drag.width + "px"; g.style.left = drag.left + "px";
+    document.body.appendChild(g); drag.ghost = g; drag.row.classList.add("dragging");
+    drag.auto = requestAnimationFrame(dragAutoScroll);
+  }
+  drag.ghost.style.top = (e.clientY - drag.offY) + "px";
+  dragOver(e.clientX, e.clientY);
+});
+function endDrag(cancel){
+  if (!drag) return;
+  const d = drag; drag = null;
+  cancelAnimationFrame(d.auto);
+  d.ghost?.remove(); d.row.classList.remove("dragging"); d.target?.classList.remove("drop-on");
+  if (cancel) return;
+  if (!d.moved) { pickRank(d.id); return; }
+  if (d.target) moveBrandToRank(d.id, d.target.dataset.rank);
+}
+app.addEventListener("pointerup", () => endDrag(false));
+app.addEventListener("pointercancel", () => endDrag(true));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && drag) endDrag(true); });
+app.addEventListener("keydown", e => { const h = e.target.closest?.("[data-drag]"); if (h && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); pickRank(h.dataset.drag); } });
+
+/* rail scrubbing */
+let scrubbing = false, bubbleT;
+function railJump(btn){
+  const g = document.getElementById(btn.dataset.g); if (!g) return;
+  g.scrollIntoView({block:"start"});
+  const bub = document.getElementById("bubble"), r = btn.getBoundingClientRect();
+  bub.textContent = btn.dataset.t; bub.style.left = (r.left - 14) + "px"; bub.style.top = (r.top + r.height/2) + "px"; bub.hidden = false;
+  clearTimeout(bubbleT); bubbleT = setTimeout(() => { if (!scrubbing) bub.hidden = true; }, 700);
+}
+function railAt(rail, y){
+  const its = [...rail.querySelectorAll(".rail-i")]; if (!its.length) return null;
+  for (const it of its) { const r = it.getBoundingClientRect(); if (y >= r.top && y < r.bottom) return it; }
+  return y < its[0].getBoundingClientRect().top ? its[0] : its[its.length - 1];
+}
+let lastScrub = null, curRail = null;
+app.addEventListener("pointerdown", e => {
+  const rail = e.target.closest(".rail"); if (!rail) return;
+  e.preventDefault(); scrubbing = true; lastScrub = null; curRail = rail;
+  try { rail.setPointerCapture(e.pointerId); } catch {}
+  const it = railAt(rail, e.clientY); if (it) { lastScrub = it; railJump(it); }
+});
+app.addEventListener("pointermove", e => {
+  if (!scrubbing) return; const rail = curRail; if (!rail || !rail.isConnected) return;
+  const it = railAt(rail, e.clientY); if (it && it !== lastScrub) { lastScrub = it; railJump(it); }
+});
+const endScrub = () => { if (!scrubbing) return; scrubbing = false; clearTimeout(bubbleT); bubbleT = setTimeout(() => document.getElementById("bubble").hidden = true, 500); };
+app.addEventListener("pointerup", endScrub); app.addEventListener("pointercancel", endScrub);
+app.addEventListener("keydown", e => { if (e.target.classList?.contains("rail-i") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); railJump(e.target); } });
+
+/* ---------- brand page ---------- */
+function viewBrand(id){
+  const b = S.brands.get(id); if (!b) return notFound("Brand");
+  const ws = watchesOf(id);
+  const fakesCount = ERAS.reduce((n,e) => n + (b.fakes?.[e.key]?.length || 0), 0);
+  const fakesPhotos = ERAS.reduce((n,e) => n + (b.fakePhotos?.[e.key]?.length || 0), 0);
+  return `
+  <nav class="crumbs"><a href="#">All brands</a><span>›</span><span>${esc(b.name)}</span></nav>
+  <header class="bhead">
+    <div>
+      <p class="eyebrow">${esc([origin(b), b.founded ? "Est. " + b.founded : ""].filter(Boolean).join(" · "))}</p>
+      <h1>${esc(b.name)}</h1>
+    </div>
+    <dl class="facts">
+      <div><dt>Founded</dt><dd class="num">${esc(b.founded ?? "—")}</dd></div>
+      <div><dt>From</dt><dd>${esc(origin(b) || "—")}</dd></div>
+      <div><dt>Rank</dt><dd>${esc(rankName(b.rank) ? rankName(b.rank) + (num(b.stars) ? " · " + "★".repeat(b.stars) : "") : "Not ranked yet")}</dd></div>
+      <div><dt>Price range (new)</dt><dd class="num">${esc(priceText(b) || "—")}</dd></div>
+      <div><dt>Popularity</dt><dd class="num">${num(b.popularity) != null ? esc(b.popularity) + " / 10" : "Not scored yet"}</dd></div>
+      <div><dt>In your journal</dt><dd class="num">${ws.length} ${ws.length===1?"watch":"watches"}</dd></div>
+    </dl>
+  </header>
+  <div class="prose">${b.description ? paras(b.description) : `<p class="empty-note">No description yet.</p>`}</div>
+  ${S.edit ? `<div class="edit-bar"><button class="btn small" data-act="brand-edit" data-id="${esc(id)}">Edit brand details</button><button class="btn small danger" data-act="brand-del" data-id="${esc(id)}">Delete brand</button></div>` : ""}
+  <a class="fakes-card" href="#fakes-${esc(id)}">
+    <div>
+      <p class="eyebrow">Authentication guide</p>
+      <h2>How to spot a fake ${esc(b.name)}</h2>
+      <p class="num">What to look for in vintage, old and modern pieces · ${fakesCount} ${fakesCount===1?"point":"points"} · ${fakesPhotos} ${fakesPhotos===1?"photo":"photos"}</p>
+    </div>
+    <span class="arrow" aria-hidden="true">→</span>
+  </a>
+  ${prosCons(b, "b", id)}
+  <div class="section-h">
+    <h2>Watches</h2>
+    ${S.edit ? `<div class="edit-bar"><button class="btn small" data-act="fields">Manage detail columns</button><button class="btn small primary" data-act="watch-add" data-brand="${esc(id)}">+ Add watch</button></div>` : ""}
+  </div>
+  <div class="toolbar">
+    <input id="watch-search" class="search" type="search" placeholder="Search ${esc(b.name)} watches" value="${esc(S.brandQ)}" autocomplete="off" aria-label="Search this brand's watches">
+    <span class="seg-label">Sort by</span>
+    <div class="seg" role="group" aria-label="Sort watches">
+      ${[["name","Name"],["year","Year first made"]].map(([k,l]) => `<button data-act="brand-sort" data-k="${k}" data-id="${esc(id)}" aria-pressed="${S.brandSort===k}">${l}</button>`).join("")}
+    </div>
+  </div>
+  <div class="index"><div id="watch-table" style="min-width:0"></div><nav class="rail" id="wrail" aria-label="Jump to section" hidden></nav></div>`;
+}
+function prosCons(obj, k, id){
+  return `<div class="section-h"><h2>Pros and cons</h2></div>
+  <div class="pc-grid">
+    <div><h3 class="pc-h">Pros</h3>${tipList(obj.pros || [], `${k}pro:${id}`, "pro")}</div>
+    <div><h3 class="pc-h">Cons</h3>${tipList(obj.cons || [], `${k}con:${id}`, "con")}</div>
+  </div>`;
+}
+function renderWatchTable(bid){
+  const box = document.getElementById("watch-table"); if (!box) return;
+  const all = watchesOf(bid);
+  if (!all.length) { box.innerHTML = `<p class="empty-note">No watches added for this brand yet.${S.canEdit && !S.edit ? " Turn on Edit mode to add one." : ""}</p>`; return; }
+  const toks = tokens(S.brandQ);
+  const list = all.filter(w => !toks.length || matchAll(norm([w.name, w.aka, w.reference, w.year, ...Object.values(w.specs||{})].join(" ")), toks));
+  if (S.brandSort === "year") list.sort((a,b) => (num(a.year) ?? 9999) - (num(b.year) ?? 9999) || byName(a,b)); else list.sort(byName);
+  const wrail = document.getElementById("wrail");
+  if (!list.length) { box.innerHTML = `<p class="empty-note">No watches match “${esc(S.brandQ)}”.</p>`; if (wrail) wrail.hidden = true; return; }
+  // group rows by letter or decade for the jump slider
+  const groups = [], at = new Map();
+  for (const w of list) {
+    let key, title;
+    if (S.brandSort === "year") { const y = num(w.year); key = y == null ? "zz" : String(Math.floor(y/10)*10); title = y == null ? "Year unknown" : key + "s"; }
+    else { const ch = norm(w.name).charAt(0).toUpperCase(); key = /[A-Z]/.test(ch) ? ch : "#"; title = key; }
+    if (!at.has(key)) { const g = {key, title, label: S.brandSort === "year" && key !== "zz" ? key + "s" : (key === "zz" ? "?" : key), items:[]}; at.set(key, g); groups.push(g); }
+    at.get(key).items.push(w);
+  }
+  groups.forEach((g,i) => g.id = "wg-" + i);
+  const cols = 3 + S.fields.length;
+  const row = w => `<tr>
+      <td><a href="#watch-${esc(w.id)}">${esc(w.name)}</a>${w.aka ? `<span class="aka">${esc(w.aka)}</span>` : ""}</td>
+      <td class="n num">${esc(w.year ?? "")}</td>
+      <td class="num">${esc(w.reference || "")}</td>
+      ${S.fields.map(f => `<td>${esc(w.specs?.[f.key] || "")}</td>`).join("")}
+    </tr>`;
+  box.innerHTML = `<div class="twrap"><table class="wt">
+    <thead><tr><th>Watch</th><th>First made</th><th>Reference</th>${S.fields.map(f => `<th>${esc(f.label)}</th>`).join("")}</tr></thead>
+    <tbody>${groups.map(g => `<tr class="grow" id="${g.id}"><td colspan="${cols}"><span class="group-h">${esc(g.title)}<small>${g.items.length}</small></span></td></tr>${g.items.map(row).join("")}`).join("")}</tbody></table></div>`;
+  if (wrail) {
+    const universe = S.brandSort === "name" ? [...LETTERS, ...(groups.some(g => g.key === "#") ? [{key:"#", label:"#", title:"#"}] : [])] : null;
+    wrail.innerHTML = railHtml(groups, universe); wrail.hidden = groups.length < 2;
+  }
+}
+
+/* ---------- fakes page ---------- */
+function viewFakes(id){
+  const b = S.brands.get(id); if (!b) return notFound("Brand");
+  const era = S.fakesEra[id] || "vintage";
+  const tips = b.fakes?.[era] || [], photos = b.fakePhotos?.[era] || [];
+  const eraName = ERAS.find(e => e.key === era).name;
+  return `
+  <nav class="crumbs"><a href="#">All brands</a><span>›</span><a href="#brand-${esc(id)}">${esc(b.name)}</a><span>›</span><span>Spotting fakes</span></nav>
+  <p class="eyebrow">Authentication guide</p>
+  <h1>Spotting a fake ${esc(b.name)}</h1>
+  <p class="prose" style="color:var(--muted)">General things to check on any ${esc(b.name)}, split by era. For details on one model, open that watch's page.</p>
+  <div class="tabs" role="group" aria-label="Choose an era">
+    ${ERAS.map(e => { const n = b.fakes?.[e.key]?.length || 0; return `<button class="tab" data-act="era" data-id="${esc(id)}" data-k="${e.key}" aria-pressed="${era===e.key}"><b>${e.name}</b><span class="num">${eraRange(b, e.key)} · ${n} ${n===1?"point":"points"}</span></button>`; }).join("")}
+  </div>
+  ${S.edit ? `<div class="edit-bar" style="margin-bottom:18px"><button class="btn small" data-act="era-years" data-id="${esc(id)}">Change era years for ${esc(b.name)}</button></div>` : ""}
+  <div class="section-h" style="margin-top:8px"><h2>What to check · ${eraName}</h2></div>
+  ${tipList(tips, `b:${id}:${era}`)}
+  <div class="section-h"><h2>Photos · ${eraName}</h2>${S.edit && S.assets ? `<button class="btn small" data-act="photo-add" data-t="bf:${esc(id)}:${era}">+ Add photos</button>` : ""}</div>
+  ${gallery(photos, `bf:${id}:${era}`, b.name + " reference photo", `No ${eraName.toLowerCase()} photos yet.`, "Add close-ups of real and fake details to compare.")}
+  <a class="backlink" href="#brand-${esc(id)}">← Back to ${esc(b.name)} watches</a>`;
+}
+function tipList(items, scope, style){
+  let h = "";
+  if (items.length) h = `<ol class="tips${style ? " pc " + style : ""}">${items.map((t,i) => `<li><div>${inline(t)}</div>${S.edit ? `<span class="acts">
+      ${i>0 ? `<button class="linkbtn" data-act="tip-up" data-s="${esc(scope)}" data-i="${i}" aria-label="Move up">↑</button>` : ""}
+      <button class="linkbtn" data-act="tip-edit" data-s="${esc(scope)}" data-i="${i}">Edit</button>
+      <button class="linkbtn del" data-act="tip-del" data-s="${esc(scope)}" data-i="${i}">Delete</button></span>` : ""}</li>`).join("")}</ol>`;
+  else h = `<p class="empty-note">Nothing noted yet.${S.canEdit && !S.edit ? " Turn on Edit mode to add some." : ""}</p>`;
+  if (S.edit) h += `<div class="add-row"><button class="btn small" data-act="tip-add" data-s="${esc(scope)}">+ Add ${style === "pro" ? "a pro" : style === "con" ? "a con" : "a point"}</button></div>`;
+  return h;
+}
+
+function gallery(photos, target, altBase, emptyText, editHint){
+  if (!photos.length) return `<p class="empty-note">${esc(emptyText)}${S.edit ? (S.assets ? " " + esc(editHint) : " Photo uploads need edit access to this journal.") : ""}</p>`;
+  return `<div class="photos">${photos.map((p,i) => `
+    <figure class="photo">
+      <button class="frame" data-act="photo-view" data-a="${esc(p.asset)}" data-c="${esc(p.caption||"")}" aria-label="Enlarge photo"><img src="${blob(p.asset)}" alt="${esc(p.caption || altBase)}" loading="lazy"></button>
+      ${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}
+      ${S.edit ? `<div class="acts">${i>0 ? `<button class="linkbtn" data-act="photo-up" data-t="${esc(target)}" data-i="${i}" aria-label="Move earlier">←</button>` : ""}<button class="linkbtn" data-act="caption" data-t="${esc(target)}" data-i="${i}">Caption</button><button class="linkbtn del" data-act="photo-del" data-t="${esc(target)}" data-i="${i}">Delete</button></div>` : ""}
+    </figure>`).join("")}</div>`;
+}
+
+/* ---------- watch page ---------- */
+function viewWatch(id){
+  const w = S.watches.get(id); if (!w) return notFound("Watch");
+  const b = S.brands.get(w.brandId) || {name:"Unknown brand"};
+  const gens = w.generations || [];
+  const showPhoto = w.photo || (S.edit && S.assets);
+  const specRows = [["First made", w.year], ["Reference", w.reference], ...S.fields.map(f => [f.label, w.specs?.[f.key]])];
+  return `
+  <nav class="crumbs"><a href="#">All brands</a><span>›</span><a href="#brand-${esc(w.brandId)}">${esc(b.name)}</a><span>›</span><span>${esc(w.name)}</span></nav>
+  <div class="whead${showPhoto ? "" : " nophoto"}">
+    <div>
+      <p class="eyebrow">${esc(b.name)}${w.year ? " · First made " + esc(w.year) : ""}</p>
+      <h1>${esc(w.name)}</h1>
+      ${w.aka ? `<p style="margin:-8px 0 18px;color:var(--muted)">Also called ${esc(w.aka)}</p>` : ""}
+      <dl class="specs">${specRows.map(([l,v]) => `<dt>${esc(l)}</dt><dd class="${v ? "num" : "blank"}">${v ? esc(v) : "—"}</dd>`).join("")}</dl>
+      ${S.edit ? `<div class="edit-bar" style="margin-top:16px"><button class="btn small" data-act="watch-edit" data-id="${esc(id)}">Edit watch details</button><button class="btn small danger" data-act="watch-del" data-id="${esc(id)}">Delete watch</button></div>` : ""}
+    </div>
+    ${showPhoto ? `<div class="mainphoto">${photoSlot(w.photo, `wm:${id}`, w.name)}</div>` : ""}
+  </div>
+  <div class="section-h"><h2>About this watch</h2></div>
+  <div class="prose" style="margin-top:0">${w.description ? paras(w.description) : `<p class="empty-note">No notes yet.</p>`}</div>
+  ${prosCons(w, "w", id)}
+  <div class="section-h"><h2>How to spot a fake ${esc(w.name)}</h2></div>
+  ${tipList(w.fakeTips || [], `w:${id}`)}
+  <div class="section-h"><h2>Photos of a genuine watch</h2>${S.edit && S.assets ? `<button class="btn small" data-act="photo-add" data-t="wr:${esc(id)}">+ Add photos</button>` : ""}</div>
+  ${gallery(w.realPhotos || [], `wr:${id}`, w.name + " genuine example", "No photos of a genuine example yet.", "Add photos of a confirmed genuine watch to compare against.")}
+  ${gens.length || S.edit ? `
+  <div class="section-h"><h2>Generations</h2>${S.edit ? `<button class="btn small" data-act="gen-add" data-id="${esc(id)}">+ Add generation</button>` : ""}</div>
+  ${gens.length ? "" : `<p class="empty-note">Add a generation when this model changed noticeably over the years. Each one gets photo spots for the front of the case, the case back and the strap or bracelet.</p>`}
+  <div class="gens">${gens.map((g,gi) => `
+    <article class="gen">
+      <header><h3>${esc(g.name)}</h3><span class="yrs num">${esc(g.years || "")}</span></header>
+      ${g.notes ? `<p class="notes">${inline(g.notes)}</p>` : ""}
+      <div class="photos">${SLOTS.map(s => `<div><div class="slot-label">${s.label}</div>${photoSlot(g.photos?.[s.key], `wg:${id}:${g.id}:${s.key}`, `${g.name} ${s.label.toLowerCase()}`)}</div>`).join("")}</div>
+      ${S.edit ? `<div class="edit-bar" style="margin-top:14px">${gi>0 ? `<button class="linkbtn" data-act="gen-up" data-id="${esc(id)}" data-i="${gi}">Move up</button>` : ""}<button class="linkbtn" data-act="gen-edit" data-id="${esc(id)}" data-i="${gi}">Edit generation</button><button class="linkbtn del" data-act="gen-del" data-id="${esc(id)}" data-i="${gi}">Delete generation</button></div>` : ""}
+    </article>`).join("")}</div>` : ""}
+  <a class="backlink" href="#fakes-${esc(w.brandId)}">See general ${esc(b.name)} fake tells →</a>`;
+}
+function photoSlot(asset, target, alt){
+  if (asset) return `<figure class="photo">
+      <button class="frame" data-act="photo-view" data-a="${esc(asset)}" data-c="${esc(alt)}" aria-label="Enlarge photo"><img src="${blob(asset)}" alt="${esc(alt)}" loading="lazy"></button>
+      ${S.edit && S.assets ? `<div class="acts"><button class="linkbtn" data-act="photo-add" data-t="${esc(target)}">Replace</button><button class="linkbtn del" data-act="photo-del" data-t="${esc(target)}">Remove</button></div>` : ""}
+    </figure>`;
+  if (S.edit && S.assets) return `<button class="slot-empty" data-act="photo-add" data-t="${esc(target)}"><span style="font-size:1.4rem">+</span>Add photo</button>`;
+  return `<div class="slot-empty">No photo yet</div>`;
+}
+
+/* ---------- global search ---------- */
+const gq = document.getElementById("gq"), gres = document.getElementById("gres");
+let gSel = -1, gItems = [];
+function globalResults(q){
+  const toks = tokens(q); if (!toks.length) return [];
+  const qn = norm(q), out = [];
+  for (const b of S.brands.values()) {
+    const h = norm(b.name);
+    if (matchAll(h, toks)) out.push({score: h.startsWith(qn) ? 0 : 1, kind:"Brand", href:"#brand-" + b.id, title:b.name, sub:origin(b)});
+  }
+  const ws = [];
+  for (const w of S.watches.values()) {
+    const b = S.brands.get(w.brandId); const bn = b?.name || "";
+    const h = norm([bn, w.name, w.aka, w.reference].join(" "));
+    if (matchAll(h, toks)) {
+      const wn = norm(w.name);
+      const score = (wn.startsWith(qn) ? 0 : wn.includes(toks[0]) || norm(w.aka).includes(toks[0]) ? 1 : 2) + (h.includes(qn) ? 0 : .5);
+      ws.push({score: 2 + score, kind: bn, href:"#watch-" + w.id, title:w.name, sub:w.reference ? "Ref. " + w.reference : ""});
+    }
+  }
+  out.sort((a,b) => a.score - b.score || a.title.localeCompare(b.title));
+  ws.sort((a,b) => a.score - b.score || a.kind.localeCompare(b.kind) || a.title.localeCompare(b.title));
+  return [...out.slice(0,6), ...ws.slice(0,14 - Math.min(out.length,6))];
+}
+function drawGlobal(){
+  const q = gq.value;
+  if (!q.trim()) { closeGlobal(); return; }
+  gItems = globalResults(q); gSel = gItems.length ? 0 : -1;
+  gres.innerHTML = gItems.length ? gItems.map((r,i) => `<li role="option" id="gr-${i}" aria-selected="${i===gSel}"><a href="${esc(r.href)}" tabindex="-1"><span class="t"><b>${esc(r.title)}</b>${r.sub ? ` <span>· ${esc(r.sub)}</span>` : ""}</span><span class="k">${esc(r.kind)}</span></a></li>`).join("")
+    : `<li class="none">Nothing matches “${esc(q)}”. Try part of a brand or watch name.</li>`;
+  gres.hidden = false; gq.setAttribute("aria-expanded","true");
+}
+function closeGlobal(){ gres.hidden = true; gq.setAttribute("aria-expanded","false"); gSel = -1; }
+function markSel(){ gres.querySelectorAll("li[role=option]").forEach((li,i) => li.setAttribute("aria-selected", i===gSel)); const el = document.getElementById("gr-" + gSel); el?.scrollIntoView({block:"nearest"}); if (el) gq.setAttribute("aria-activedescendant", el.id); }
+gq.addEventListener("input", drawGlobal);
+gq.addEventListener("focus", () => { if (gq.value.trim()) drawGlobal(); });
+gq.addEventListener("keydown", e => {
+  if (e.key === "ArrowDown" && gItems.length) { e.preventDefault(); gSel = (gSel + 1) % gItems.length; markSel(); }
+  else if (e.key === "ArrowUp" && gItems.length) { e.preventDefault(); gSel = (gSel - 1 + gItems.length) % gItems.length; markSel(); }
+  else if (e.key === "Enter" && gSel >= 0 && gItems[gSel]) { e.preventDefault(); go(gItems[gSel].href); }
+  else if (e.key === "Escape") { closeGlobal(); }
+});
+gres.addEventListener("mousedown", e => { const a = e.target.closest("a"); if (a) { e.preventDefault(); go(a.getAttribute("href")); } });
+document.addEventListener("click", e => { if (!e.target.closest(".gsearch")) closeGlobal(); });
+function go(href){ closeGlobal(); gq.value = ""; gq.blur(); if (location.hash === href) render(true); else location.hash = href; }
+
+/* ---------- inputs on views ---------- */
+app.addEventListener("input", e => {
+  if (e.target.id === "brand-search") { S.homeQ = e.target.value; renderBrandList(); }
+  if (e.target.id === "watch-search") { S.brandQ = e.target.value; const r = route(); renderWatchTable(r.id); }
+});
+
+/* ---------- modal ---------- */
+let modalEl = null, lastFocus = null;
+function openModal(title, body, cls){
+  closeModal(); lastFocus = document.activeElement;
+  const back = document.createElement("div"); back.className = "mback" + (cls ? " " + cls : "");
+  back.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title">${title ? `<h2 id="m-title">${esc(title)}</h2>` : ""}${body}</div>`;
+  back.addEventListener("mousedown", e => { if (e.target === back) closeModal(); });
+  back.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeModal(); });
+  document.body.appendChild(back); modalEl = back;
+  setTimeout(() => back.querySelector("input,textarea,button.primary,button")?.focus(), 30);
+  return back;
+}
+function closeModal(){ if (modalEl) { modalEl.remove(); modalEl = null; lastFocus?.focus?.({preventScroll:true}); } }
+document.addEventListener("keydown", e => { if (e.key === "Escape" && modalEl) closeModal(); });
+
+function openForm({title, intro, fields, submit = "Save", onSubmit}){
+  const fh = f => `<div class="fld${f.full || f.type === "textarea" ? " full" : ""}"><label for="f-${f.id}">${esc(f.label)}${f.required ? " *" : ""}</label>${f.type === "select"
+      ? `<select id="f-${f.id}">${f.options.map(o => `<option value="${esc(o.value)}"${o.value === (f.value ?? "") ? " selected" : ""}>${esc(o.label)}</option>`).join("")}</select>`
+      : f.type === "textarea"
+      ? `<textarea id="f-${f.id}" placeholder="${esc(f.ph||"")}">${esc(f.value ?? "")}</textarea>`
+      : `<input id="f-${f.id}" type="text" ${f.type === "number" ? 'inputmode="numeric"' : ""} value="${esc(f.value ?? "")}" placeholder="${esc(f.ph||"")}" autocomplete="off">`}</div>`;
+  const m = openModal(title, `<form novalidate>${intro ? `<p class="intro">${esc(intro)}</p>` : ""}<div class="fgrid">${fields.map(fh).join("")}</div><p class="ferr" hidden></p><div class="mact"><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn primary">${esc(submit)}</button></div></form>`);
+  const form = m.querySelector("form"), err = m.querySelector(".ferr"), btn = m.querySelector("button[type=submit]");
+  form.addEventListener("submit", async e => {
+    e.preventDefault(); err.hidden = true; const vals = {};
+    for (const f of fields) {
+      const el = form.querySelector("#f-" + f.id); const v = el.value.trim(); vals[f.id] = v;
+      if (f.required && !v) { err.textContent = `${f.label} is required.`; err.hidden = false; el.focus(); return; }
+      if (f.type === "number" && v && num(v.replace(/[$,\s]/g,"")) == null) { err.textContent = `${f.label} should be a number.`; err.hidden = false; el.focus(); return; }
+      if (f.type === "number") vals[f.id] = v ? num(v.replace(/[$,\s]/g,"")) : null;
+    }
+    btn.disabled = true;
+    try { const r = await onSubmit(vals); if (typeof r === "string") { err.textContent = r; err.hidden = false; btn.disabled = false; return; } closeModal(); }
+    catch { btn.disabled = false; }
+  });
+}
+function confirmBox({title, body, ok = "Delete", onOk}){
+  const m = openModal(title, `<p class="intro" style="font-size:1rem;color:var(--ink)">${esc(body)}</p><div class="mact"><button type="button" class="btn ghost" data-close>Cancel</button><button type="button" class="btn danger solid" id="m-ok">${esc(ok)}</button></div>`);
+  const b = m.querySelector("#m-ok");
+  b.addEventListener("click", async () => { b.disabled = true; try { await onOk(); closeModal(); } catch { b.disabled = false; } });
+}
+
+/* ---------- brand / watch forms ---------- */
+function brandForm(b){
+  const isNew = !b;
+  openForm({
+    title: isNew ? "Add a brand" : "Edit " + b.name,
+    fields: [
+      {id:"name", label:"Brand name", required:true, value:b?.name, full:true},
+      {id:"founded", label:"Year founded", type:"number", value:b?.founded, ph:"e.g. 1905"},
+      {id:"country", label:"Country", value:b?.country, ph:"e.g. Switzerland"},
+      {id:"city", label:"City (optional)", value:b?.city, ph:"e.g. Geneva"},
+      {id:"rank", label:"Rank", type:"select", value:b?.rank || "", options:[{value:"", label:"Not ranked yet"}, ...RANKS.map(r => ({value:r.key, label:`${r.name} (${r.band})`}))]},
+      {id:"popularity", label:"Popularity (1–10)", type:"number", value:b?.popularity, ph:"e.g. 7"},
+      {id:"heart", label:"Standout in its rank (listed first)", type:"select", value:b?.heart ? "yes" : "no", options:[{value:"no", label:"No"}, {value:"yes", label:"Yes"}]},
+      {id:"priceLow", label:"Lowest new price (USD)", type:"number", value:b?.priceLow, ph:"e.g. 5000"},
+      {id:"priceHigh", label:"Highest new price (USD)", type:"number", value:b?.priceHigh, ph:"e.g. 80000"},
+      {id:"description", label:"Description", type:"textarea", value:b?.description, ph:"History, what the brand is known for, anything worth remembering."}
+    ],
+    submit: isNew ? "Add brand" : "Save changes",
+    onSubmit: async v => {
+      if (v.priceLow && v.priceHigh && v.priceLow > v.priceHigh) return "The lowest price is higher than the highest price.";
+      if (v.popularity != null && (v.popularity < 1 || v.popularity > 10 || !Number.isInteger(v.popularity))) return "Popularity should be a whole number from 1 to 10.";
+      v.heart = v.heart === "yes"; v.stars = rankOf(v.rank)?.stars ?? null;
+      if (v.priceLow == null && v.priceHigh == null && rankOf(v.rank)) { v.priceLow = rankOf(v.rank).lo; v.priceHigh = rankOf(v.rank).hi; }
+      const dup = [...S.brands.values()].find(x => norm(x.name) === norm(v.name) && x.id !== b?.id);
+      if (dup) return `${dup.name} is already in your journal.`;
+      if (isNew) {
+        const id = uniqueId(slug(v.name), S.brands);
+        await write("brands/" + id, {...v, eraBounds:{vintageEnd:1980, modernStart:2005}, fakes:{vintage:[],old:[],modern:[]}, fakePhotos:{vintage:[],old:[],modern:[]}, createdAt:Date.now(), updatedAt:Date.now()});
+        toast(v.name + " added"); location.hash = "brand-" + id;
+      } else { await mutate("brand", b.id, d => Object.assign(d, v)); toast("Saved"); }
+    }
+  });
+}
+function watchForm(w, brandId){
+  const isNew = !w, b = S.brands.get(w?.brandId || brandId);
+  openForm({
+    title: isNew ? `Add a ${b?.name || ""} watch` : "Edit " + w.name,
+    fields: [
+      {id:"name", label:"Watch name", required:true, value:w?.name, ph:"e.g. Submariner Date"},
+      {id:"aka", label:"Nicknames (optional)", value:w?.aka, ph:"e.g. Hulk, Kermit"},
+      {id:"year", label:"Year first made", type:"number", value:w?.year, ph:"e.g. 1953"},
+      {id:"reference", label:"Reference number", value:w?.reference, ph:"e.g. 126610LN"},
+      ...S.fields.map(f => ({id:"s_" + f.key, label:f.label, value:w?.specs?.[f.key]})),
+      {id:"description", label:"About this watch", type:"textarea", value:w?.description, ph:"History, variations, what makes it special."}
+    ],
+    submit: isNew ? "Add watch" : "Save changes",
+    onSubmit: async v => {
+      const specs = {...(w?.specs || {})};
+      for (const f of S.fields) { specs[f.key] = v["s_" + f.key]; delete v["s_" + f.key]; }
+      if (isNew) {
+        const id = uniqueId(slug((b?.name || "") + " " + v.name), S.watches);
+        await write("watches/" + id, {...v, brandId, specs, fakeTips:[], photo:null, generations:[], createdAt:Date.now(), updatedAt:Date.now()});
+        toast(v.name + " added"); location.hash = "watch-" + id;
+      } else { await mutate("watch", w.id, d => { Object.assign(d, v); d.specs = specs; }); toast("Saved"); }
+    }
+  });
+}
+function fieldsManager(){
+  let list = S.fields.map(f => ({...f}));
+  const m = openModal("Detail columns", `<p class="intro">These details appear on every watch page and as columns in each brand's watch list. Renaming keeps the values you've entered. Removing a column hides it; the values come back if you add a column with the same name later.</p><div id="frows"></div><div class="frow" style="margin-top:16px"><input id="f-newfield" placeholder="New detail, e.g. Lug width" autocomplete="off"><button type="button" class="btn small" id="f-addfield">Add</button></div><p class="ferr" hidden></p><div class="mact"><button type="button" class="btn ghost" data-close>Cancel</button><button type="button" class="btn primary" id="f-save">Save columns</button></div>`);
+  const rows = m.querySelector("#frows"), err = m.querySelector(".ferr");
+  const draw = () => { rows.innerHTML = list.map((f,i) => `<div class="frow"><input id="f-lab-${i}" value="${esc(f.label)}" aria-label="Column name"><button type="button" class="linkbtn del" data-rm="${i}">Remove</button></div>`).join("") || `<p class="empty-note">No columns. Add one below.</p>`; };
+  draw();
+  rows.addEventListener("input", e => { const i = e.target.id.startsWith("f-lab-") ? +e.target.id.slice(6) : -1; if (i >= 0) list[i].label = e.target.value; });
+  rows.addEventListener("click", e => { const i = e.target.dataset.rm; if (i != null) { list.splice(+i, 1); draw(); } });
+  const add = () => { const inp = m.querySelector("#f-newfield"); const label = inp.value.trim(); if (!label) return;
+    const keyBase = "f_" + slug(label).replace(/-/g,"_"); const key = list.some(f => f.key === keyBase) ? keyBase + "_" + Date.now().toString(36) : keyBase;
+    list.push({key, label}); inp.value = ""; draw(); inp.focus(); };
+  m.querySelector("#f-addfield").addEventListener("click", add);
+  m.querySelector("#f-newfield").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(); } });
+  m.querySelector("#f-save").addEventListener("click", async () => {
+    list = list.map(f => ({key:f.key, label:f.label.trim()})).filter(f => f.label);
+    if (new Set(list.map(f => norm(f.label))).size !== list.length) { err.textContent = "Two columns have the same name."; err.hidden = false; return; }
+    try { await write("config/fields", {fields:list, updatedAt:Date.now()}); closeModal(); toast("Columns saved"); } catch {}
+  });
+}
+
+/* ---------- tips ---------- */
+function tipsTarget(scope){
+  const [k, id, era] = scope.split(":");
+  if (k === "b") return {kind:"brand", id, noun:"point", get:d => d.fakes?.[era] || [], set:(d,a) => { d.fakes = {...(d.fakes||{}), [era]:a}; }};
+  if (k === "w") return {kind:"watch", id, noun:"point", get:d => d.fakeTips || [], set:(d,a) => { d.fakeTips = a; }};
+  const field = k.endsWith("pro") ? "pros" : "cons";
+  return {kind: k.startsWith("b") ? "brand" : "watch", id, noun: field === "pros" ? "pro" : "con", get:d => d[field] || [], set:(d,a) => { d[field] = a; }};
+}
+function tipForm(scope, idx){
+  const t = tipsTarget(scope), cur = (t.kind === "brand" ? S.brands : S.watches).get(t.id); if (!cur) return;
+  const existing = idx != null ? t.get(cur)[idx] : "";
+  const isPoint = t.noun === "point";
+  openForm({title: idx != null ? `Edit ${t.noun}` : `Add a ${t.noun}`,
+    intro: idx == null ? (isPoint ? "Write one thing to check, such as the font on the date wheel or the engraving on the case back." : t.noun === "pro" ? "Write one strength, such as value retention or movement quality." : "Write one weakness, such as long waiting lists or high service costs.") : "",
+    fields:[{id:"text", label: isPoint ? "What to look for" : t.noun === "pro" ? "Pro" : "Con", type:"textarea", required:true, value:existing}],
+    submit: idx != null ? "Save" : `Add ${t.noun}`,
+    onSubmit: async v => { await mutate(t.kind, t.id, d => { const a = [...t.get(d)]; if (idx != null) a[idx] = v.text; else a.push(v.text); t.set(d, a); }); }
+  });
+}
+
+/* ---------- photos ---------- */
+function photoPath(target){
+  const p = target.split(":");
+  if (p[0] === "bf") return {kind:"brand", id:p[1], multi:true, get:d => d.fakePhotos?.[p[2]] || [], set:(d,a) => { d.fakePhotos = {...(d.fakePhotos||{}), [p[2]]:a}; }};
+  if (p[0] === "wr") return {kind:"watch", id:p[1], multi:true, get:d => d.realPhotos || [], set:(d,a) => { d.realPhotos = a; }};
+  if (p[0] === "wm") return {kind:"watch", id:p[1], field:"photo"};
+  return {kind:"watch", id:p[1], gen:p[2], slot:p[3]};
+}
+async function prepImage(file){
+  try {
+    const bmp = await createImageBitmap(file);
+    const max = 2200, s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+    if (s === 1 && file.size < 3.5e6 && /^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width*s); c.height = Math.round(bmp.height*s);
+    const ctx = c.getContext("2d"); ctx.fillStyle = "#fff"; ctx.fillRect(0,0,c.width,c.height); ctx.drawImage(bmp,0,0,c.width,c.height);
+    const out = await new Promise(r => c.toBlob(r, "image/jpeg", .86));
+    if (out) return out;
+  } catch {}
+  if (/^image\/(png|jpeg|gif|webp)$/.test(file.type)) return file;
+  throw {code:"unsupported_type"};
+}
+const fileIn = document.getElementById("file-in");
+function pickPhotos(target){
+  if (!S.assets) { toast("Photo uploads need edit access to this journal.", true); return; }
+  S.pendingPhoto = target; fileIn.multiple = photoPath(target).multi === true; fileIn.value = ""; fileIn.click();
+}
+fileIn.addEventListener("change", async () => {
+  const files = [...fileIn.files]; const target = S.pendingPhoto; if (!files.length || !target) return;
+  const t = photoPath(target); toast(files.length > 1 ? `Uploading ${files.length} photos…` : "Uploading photo…");
+  const ids = [];
+  for (const f of files) {
+    try { const b = await prepImage(f); const r = await S.assets.upload(b, b.type ? undefined : {type:"image/jpeg"}); ids.push(r.id); }
+    catch (e) { toast(errMsg(e), true); }
+  }
+  if (!ids.length) return;
+  let old = null;
+  try {
+    await mutate(t.kind, t.id, d => {
+      if (t.multi) t.set(d, [...t.get(d), ...ids.map(asset => ({asset, caption:""}))]);
+      else if (t.field) { old = d.photo; d.photo = ids[0]; }
+      else { const g = (d.generations||[]).find(x => x.id === t.gen); if (g) { g.photos = g.photos || {}; old = g.photos[t.slot]; g.photos[t.slot] = ids[0]; } }
+    });
+    toast(ids.length > 1 ? `${ids.length} photos added` : "Photo added");
+    if (old) S.assets.delete(old).catch(() => {});
+  } catch { ids.forEach(id => S.assets.delete(id).catch(() => {})); }
+});
+function removePhoto(target, idx){
+  const t = photoPath(target);
+  confirmBox({title:"Delete this photo?", body:"The photo will be removed from your journal for good.", onOk: async () => {
+    let old = null;
+    await mutate(t.kind, t.id, d => {
+      if (t.multi) { const a = [...t.get(d)]; old = a[idx]?.asset; a.splice(idx,1); t.set(d, a); }
+      else if (t.field) { old = d.photo; d.photo = null; }
+      else { const g = (d.generations||[]).find(x => x.id === t.gen); if (g?.photos) { old = g.photos[t.slot]; g.photos[t.slot] = null; } }
+    });
+    if (old && S.assets) S.assets.delete(old).catch(() => {});
+    toast("Photo deleted");
+  }});
+}
+function viewPhoto(asset, caption){
+  openModal("", `<img src="${blob(asset)}" alt="${esc(caption || "Photo")}">${caption ? `<p>${esc(caption)}</p>` : ""}<div class="mact" style="margin-top:10px"><button type="button" class="btn" data-close>Close</button></div>`, "lightbox");
+}
+
+/* ---------- generations ---------- */
+function genForm(wid, idx){
+  const w = S.watches.get(wid); if (!w) return; const g = idx != null ? w.generations[idx] : null;
+  openForm({title: g ? "Edit generation" : "Add a generation", intro: g ? "" : "Use this when the model changed noticeably, for example a new reference, case size or bezel.",
+    fields:[{id:"name", label:"Generation name", required:true, value:g?.name, ph:"e.g. Ref. 5513"},{id:"years", label:"Years made", value:g?.years, ph:"e.g. 1962 – 1989"},{id:"notes", label:"Notes", type:"textarea", value:g?.notes, ph:"What changed, and what to check on fakes of this version."}],
+    submit: g ? "Save" : "Add generation",
+    onSubmit: async v => { await mutate("watch", wid, d => { const gs = [...(d.generations||[])];
+      if (g) gs[idx] = {...gs[idx], ...v}; else gs.push({id:"g" + Date.now().toString(36), ...v, photos:{front:null, back:null, strap:null}});
+      d.generations = gs; }); }
+  });
+}
+
+/* ---------- delete flows ---------- */
+function deleteBrand(id){
+  const b = S.brands.get(id); if (!b) return; const ws = watchesOf(id);
+  confirmBox({title:`Delete ${b.name}?`, body: ws.length ? `This deletes ${b.name}, its ${ws.length} ${ws.length===1?"watch":"watches"}, and all their notes and photos. This can't be undone.` : `This deletes ${b.name} with its notes and photos. This can't be undone.`,
+    ok:"Delete brand", onOk: async () => {
+      const assets = [];
+      ERAS.forEach(e => (b.fakePhotos?.[e.key]||[]).forEach(p => assets.push(p.asset)));
+      for (const w of ws) { assets.push(...watchAssets(w)); await write("watches/" + w.id, null); }
+      await write("brands/" + id, null);
+      if (S.assets) assets.filter(Boolean).forEach(a => S.assets.delete(a).catch(() => {}));
+      toast(b.name + " deleted"); location.hash = "";
+    }});
+}
+const watchAssets = w => [w.photo, ...(w.realPhotos||[]).map(p => p.asset), ...(w.generations||[]).flatMap(g => Object.values(g.photos||{}))].filter(Boolean);
+function deleteWatch(id){
+  const w = S.watches.get(id); if (!w) return;
+  confirmBox({title:`Delete ${w.name}?`, body:"This deletes the watch with its notes, generations and photos. This can't be undone.", ok:"Delete watch", onOk: async () => {
+    await write("watches/" + id, null);
+    if (S.assets) watchAssets(w).forEach(a => S.assets.delete(a).catch(() => {}));
+    toast(w.name + " deleted"); location.hash = "brand-" + w.brandId;
+  }});
+}
+
+/* ---------- backup ---------- */
+async function exportBackup(){
+  const data = JSON.stringify({app:"watch-journal", version:1, exportedAt:new Date().toISOString(), fields:S.fields,
+    brands:[...S.brands.values()], watches:[...S.watches.values()]}, null, 2);
+  const name = `watch-journal-backup-${new Date().toISOString().slice(0,10)}.json`;
+  if (!S.downloads) { toast("Downloads aren't available in this view. Open the journal in a browser on your computer.", true); return; }
+  try { await S.downloads.save({filename:name, data}); toast("Backup saved"); }
+  catch (e) { if (e?.code !== "declined") toast(e?.code === "host_unavailable" ? "This app can't save files. Open the journal in a browser to download a backup." : "Couldn't save the backup file.", true); }
+}
+const importIn = document.getElementById("import-in");
+importIn.addEventListener("change", async () => {
+  const f = importIn.files[0]; if (!f) return;
+  let j; try { j = JSON.parse(await f.text()); } catch { toast("That file isn't a journal backup.", true); return; }
+  if (j?.app !== "watch-journal" || !Array.isArray(j.brands) || !Array.isArray(j.watches)) { toast("That file isn't a journal backup.", true); return; }
+  confirmBox({title:"Restore from backup?", body:`This restores ${j.brands.length} brands and ${j.watches.length} watches from ${f.name}. Entries in the backup replace the current versions of the same entries. Nothing else is deleted.`, ok:"Restore", onOk: async () => {
+    toast("Restoring…");
+    if (Array.isArray(j.fields)) await write("config/fields", {fields:j.fields, updatedAt:Date.now()});
+    for (const b of j.brands) if (b?.id) await write("brands/" + slug(b.id), plain(b));
+    for (const w of j.watches) if (w?.id) await write("watches/" + slug(w.id), plain(w));
+    toast("Backup restored");
+  }});
+});
+
+/* ---------- action dispatch ---------- */
+document.addEventListener("click", e => {
+  const el = e.target.closest("[data-act]"); if (!el) return;
+  const a = el.dataset.act, d = el.dataset;
+  switch (a) {
+    case "home-sort": S.homeSort = d.k; lsSet("wj-sort", d.k); render(); break;
+    case "home-view": S.homeView = d.k; lsSet("wj-view", d.k); app.querySelectorAll('[data-act="home-view"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.k === d.k)); renderBrandList(); break;
+    case "board-more": if (S.boardOpen.has(d.k)) S.boardOpen.delete(d.k); else S.boardOpen.add(d.k); renderBrandList(); break;
+    case "brand-sort": S.brandSort = d.k; app.querySelectorAll('[data-act="brand-sort"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.k === d.k)); renderWatchTable(d.id); break;
+    case "era": S.fakesEra[d.id] = d.k; render(); break;
+    case "brand-add": brandForm(null); break;
+    case "brand-edit": brandForm(S.brands.get(d.id)); break;
+    case "brand-del": deleteBrand(d.id); break;
+    case "watch-add": watchForm(null, d.brand); break;
+    case "watch-edit": watchForm(S.watches.get(d.id)); break;
+    case "watch-del": deleteWatch(d.id); break;
+    case "fields": fieldsManager(); break;
+    case "tip-add": tipForm(d.s); break;
+    case "tip-edit": tipForm(d.s, +d.i); break;
+    case "tip-up": { const t = tipsTarget(d.s), i = +d.i; mutate(t.kind, t.id, x => { const arr = [...t.get(x)]; [arr[i-1], arr[i]] = [arr[i], arr[i-1]]; t.set(x, arr); }).catch(() => {}); break; }
+    case "tip-del": { const t = tipsTarget(d.s), i = +d.i; confirmBox({title:"Delete this point?", body:"It will be removed from the list.", onOk: () => mutate(t.kind, t.id, x => { const arr = [...t.get(x)]; arr.splice(i,1); t.set(x, arr); })}); break; }
+    case "era-years": { const b = S.brands.get(d.id), bb = bounds(b); openForm({title:`Era years for ${b.name}`, intro:"Vintage covers watches made before the first year. Modern covers watches made after the second year. Old is everything in between.",
+        fields:[{id:"v", label:"Vintage ends (year)", type:"number", required:true, value:bb.v},{id:"m", label:"Modern starts after (year)", type:"number", required:true, value:bb.m}],
+        onSubmit: async v => { if (v.v >= v.m) return "The vintage year must be earlier than the modern year."; await mutate("brand", d.id, x => { x.eraBounds = {vintageEnd:v.v, modernStart:v.m}; }); }}); break; }
+    case "photo-add": pickPhotos(d.t); break;
+    case "photo-del": removePhoto(d.t, d.i != null ? +d.i : null); break;
+    case "photo-view": viewPhoto(d.a, d.c); break;
+    case "caption": { const t = photoPath(d.t), i = +d.i, obj = (t.kind === "brand" ? S.brands : S.watches).get(t.id); const cur = obj ? t.get(obj)[i]?.caption || "" : "";
+        openForm({title:"Photo caption", fields:[{id:"c", label:"Caption", value:cur, ph:"e.g. Real (left) vs fake (right): crown logo", full:true}], onSubmit: async v => { await mutate(t.kind, t.id, x => { const arr = [...t.get(x)]; arr[i] = {...arr[i], caption:v.c}; t.set(x, arr); }); }}); break; }
+    case "photo-up": { const t = photoPath(d.t), i = +d.i; mutate(t.kind, t.id, x => { const arr = [...t.get(x)]; [arr[i-1], arr[i]] = [arr[i], arr[i-1]]; t.set(x, arr); }).catch(() => {}); break; }
+    case "home-sub": S.homeSub = d.k; lsSet("wj-sub2", d.k); app.querySelectorAll('[data-act="home-sub"]').forEach(b => b.setAttribute("aria-pressed", b.dataset.k === d.k)); renderBrandList(); break;
+    case "gen-add": genForm(d.id); break;
+    case "gen-edit": genForm(d.id, +d.i); break;
+    case "gen-up": { const i = +d.i; mutate("watch", d.id, x => { const g = [...x.generations]; [g[i-1], g[i]] = [g[i], g[i-1]]; x.generations = g; }).catch(() => {}); break; }
+    case "gen-del": { const w = S.watches.get(d.id), g = w?.generations?.[+d.i]; if (!g) break;
+        confirmBox({title:`Delete ${g.name}?`, body:"This deletes the generation and its photos.", onOk: async () => {
+          await mutate("watch", d.id, x => { x.generations = x.generations.filter(y => y.id !== g.id); });
+          if (S.assets) Object.values(g.photos||{}).filter(Boolean).forEach(a => S.assets.delete(a).catch(() => {})); }}); break; }
+    case "export": exportBackup(); break;
+    case "import": importIn.value = ""; importIn.click(); break;
+  }
+});
+
+/* ---------- header controls ---------- */
+const editBtn = document.getElementById("edit-toggle");
+editBtn.addEventListener("click", () => { S.edit = !S.edit; editBtn.setAttribute("aria-pressed", S.edit); lsSet("wj-edit", S.edit ? "1" : "0"); render(); });
+document.getElementById("theme-toggle").addEventListener("click", () => {
+  const cur = document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = next; lsSet("wj-theme", next);
+});
+const savedTheme = lsGet("wj-theme"); if (savedTheme === "dark" || savedTheme === "light") document.documentElement.dataset.theme = savedTheme;
+const mast = document.getElementById("mast");
+const setHead = () => document.documentElement.style.setProperty("--head-h", mast.offsetHeight + "px");
+setHead(); if ("ResizeObserver" in window) new ResizeObserver(setHead).observe(mast);
+
+/* Brands = stored docs + estimated popularity (config/popularity) where the brand has no score of its own */
+S.rawBrands = []; S.popDefaults = {};
+function mergeBrands(){
+  S.brands = new Map(S.rawBrands.map(d => {
+    const b = {id:d.id, ...d.data()};
+    if (num(b.popularity) == null && num(S.popDefaults[d.id]) != null) b.popularity = S.popDefaults[d.id];
+    return [d.id, b];
+  }));
+}
+
+/* ---------- connect ---------- */
+const use = n => window.claude?.use ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+let renderQ = false;
+const queueRender = () => { if (renderQ) return; renderQ = true; requestAnimationFrame(() => { renderQ = false; render(); }); };
+(async () => {
+  const slow = setTimeout(() => { if (!(S.got.brands && S.got.watches) && S.status !== "nodb") { S.status = "slow"; render(); } }, 10000);
+  const [db, user] = await Promise.all([use("db"), use("user")]);
+  if (!db) { clearTimeout(slow); S.status = "nodb"; render(); return; }
+  S.db = db;
+  S.canEdit = (await user?.canEdit?.().catch(() => false)) ?? false;
+  if (S.canEdit) { editBtn.hidden = false; S.edit = lsGet("wj-edit") === "1"; editBtn.setAttribute("aria-pressed", S.edit); }
+  use("assets").then(a => { S.assets = a; if (S.edit) queueRender(); });
+  use("downloads").then(d => { S.downloads = d; });
+  const onErr = e => { if (e?.code !== "revoked") toast("Lost the connection to your journal. Reload the page to reconnect.", true); };
+  const done = () => { if (S.got.brands && S.got.watches) { clearTimeout(slow); S.status = "ready"; } };
+  db.collection("brands").onSnapshot(snap => {
+    S.rawBrands = snap.docs; mergeBrands();
+    if (!snap.metadata.fromCache || snap.size) S.got.brands = true; done(); queueRender();
+  }, onErr);
+  db.collection("watches").onSnapshot(snap => {
+    S.watches = new Map(snap.docs.map(d => [d.id, {id:d.id, ...d.data()}]));
+    if (!snap.metadata.fromCache || snap.size) S.got.watches = true; done(); queueRender();
+  }, onErr);
+  db.doc("config/popularity").onSnapshot(snap => {
+    S.popDefaults = snap.exists ? (snap.data().scores || {}) : {}; mergeBrands(); queueRender();
+  }, () => {});
+  db.doc("config/fields").onSnapshot(snap => {
+    const f = snap.exists ? snap.data().fields : null;
+    S.fields = Array.isArray(f) ? f : DEFAULT_FIELDS; queueRender();
+  }, () => {});
+})();
+render();
+})();
+</script>
