@@ -1,0 +1,22 @@
+/* Watch page. */
+/* Watch page */
+.whead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+.whead.nophoto{grid-template-columns:minmax(0,1fr)}
+.whead h1{margin:8px 0 18px}
+.specs{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);margin:0;border-top:1px solid var(--ink)}
+.specs dt,.specs dd{padding:10px 0;border-bottom:1px solid var(--rule);margin:0}
+.specs dt{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;padding-top:13px}
+.specs dd{min-width:0}
+.specs dd.blank{color:var(--muted)}
+.mainphoto .frame{aspect-ratio:1/1}
+.mainphoto .slot-empty{aspect-ratio:1/1}
+@media (max-width:720px){.whead{grid-template-columns:minmax(0,1fr)}.specs{grid-template-columns:minmax(0,8.5rem) minmax(0,1fr)}}
+.gens{display:grid;gap:22px}
+.gen{border:1px solid var(--rule);border-radius:14px;padding:20px 22px;background:var(--surface)}
+.gen header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;align-items:baseline}
+.gen .yrs{color:var(--muted);font-size:.9rem}
+.gen .notes{margin:8px 0 0;max-width:70ch}
+.gen .photos{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px}
+@media (max-width:560px){.gen .photos{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.slot-label{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:6px}
+.backlink{display:inline-block;margin-top:36px;color:var(--accent);font-weight:500}

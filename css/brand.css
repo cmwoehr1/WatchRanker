@@ -1,0 +1,31 @@
+/* Brand page. */
+/* Brand page */
+.crumbs{font-size:.88rem;color:var(--muted);margin-bottom:22px;display:flex;flex-wrap:wrap;gap:6px}
+.crumbs a{text-decoration:none;color:var(--muted)}
+.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.bhead{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end;padding-bottom:28px;border-bottom:1px solid var(--rule)}
+.bhead h1{margin-top:8px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:0}
+.facts div{min-width:0}
+.facts dt{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.facts dd{margin:2px 0 0;font-size:1.02rem}
+.prose{max-width:66ch;margin-top:22px}
+.prose p{margin:0 0 .9em}
+.empty-note{color:var(--muted);font-style:italic;margin:.4em 0}
+@media (max-width:720px){.bhead{grid-template-columns:minmax(0,1fr)}}
+.fakes-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;margin:28px 0;padding:22px 26px;border-radius:14px;background:var(--accent);color:var(--accent-ink);text-decoration:none}
+.fakes-card .eyebrow{color:inherit;opacity:.75}
+.fakes-card h2{font-size:clamp(1.4rem,3vw,1.9rem);margin:6px 0 4px}
+.fakes-card p{margin:0;opacity:.85;font-size:.92rem}
+.fakes-card .arrow{font-size:1.8rem;font-family:var(--font-display);transition:transform .2s}
+.fakes-card:hover .arrow{transform:translateX(4px)}
+.section-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px;margin:36px 0 14px}
+.twrap{overflow-x:auto;border-top:1px solid var(--ink);-webkit-overflow-scrolling:touch}
+table.wt{border-collapse:collapse;width:100%;min-width:720px;font-size:.92rem}
+.wt th{text-align:left;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:12px 14px 10px 0;white-space:nowrap;border-bottom:1px solid var(--rule)}
+.wt td{padding:13px 14px 13px 0;border-bottom:1px solid var(--rule);vertical-align:baseline;color:var(--muted)}
+.wt td:first-child,.wt th:first-child{position:sticky;left:0;background:var(--bg);min-width:190px;padding-right:18px}
+.wt td.n{color:var(--ink)}
+.wt a{font-family:var(--font-display);font-size:1.15rem;text-decoration:none;color:var(--ink)}
+.wt a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.wt .aka{display:block;font-size:.8rem;color:var(--muted);font-family:var(--font-body)}

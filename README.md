@@ -41,7 +41,32 @@ The brand list and the starting tiers come from [watch-rankings.com](https://www
 
 ## How it works
 
-The whole app is one file, [`watch-journal.html`](watch-journal.html), written in plain HTML, CSS and JavaScript with no build step. It runs as a claude.ai artifact and keeps its data there:
+The app is plain HTML, CSS and JavaScript with no build step. It runs as a claude.ai artifact and keeps its data there.
+
+### Files
+
+```
+index.html              Page markup; loads the CSS and scripts below
+css/
+  base.css              Colours, type, layout, masthead, buttons
+  home.css              Brand list, Board view, jump rail
+  brand.css             Brand page
+  fakes.css             Fake-spotting page
+  watch.css             Watch page
+  components.css        Footer, dialogs, toasts
+js/
+  core/                 Constants, app state, helpers, database writes, routing
+  pages/                Home (list, Board, drag between ranks, rail), brand, fakes, watch
+  ui/                   Global search, in-page search boxes, dialogs
+  edit/                 Forms, pros/cons and tips, photos, generations, delete, backup
+  app/                  Button actions, header toggles, and connect.js (starts the app)
+brands.txt              Every brand in the journal, A to Z
+docs/PROJECT_SCOPE.md   Requirements and status
+```
+
+The scripts are ordinary scripts, not modules. They share top-level names and load in the order listed in `index.html`, with `js/app/connect.js` last, so keep that order when adding a file.
+
+### Data
 
 - **Database:**
   - `brands` (one document per brand)
