@@ -11,7 +11,7 @@ const byName = (a,b) => a.name.localeCompare(b.name, "en", {sensitivity:"base"})
 const paras = t => String(t||"").trim().split(/\n{2,}/).map(p => `<p>${esc(p).replace(/\n/g,"<br>")}</p>`).join("");
 const inline = t => esc(t).replace(/\n/g,"<br>");
 const slug = s => norm(s).replace(/ /g,"-").slice(0,60) || "item";
-const blob = id => "/_blob/" + encodeURIComponent(id);
+const blob = id => window.WJ?.blobUrl ? window.WJ.blobUrl(id) : "/_blob/" + encodeURIComponent(id);
 const origin = b => [b.city, b.country].filter(Boolean).join(", ");
 const money = n => n >= 1e6 ? "$" + (n/1e6).toLocaleString("en-US",{maximumFractionDigits:1}) + "M" : "$" + n.toLocaleString("en-US");
 function priceText(b){

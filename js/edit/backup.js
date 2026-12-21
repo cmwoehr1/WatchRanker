@@ -3,7 +3,7 @@
 
 /* ---------- backup ---------- */
 async function exportBackup(){
-  const data = JSON.stringify({app:"watch-journal", version:1, exportedAt:new Date().toISOString(), fields:S.fields,
+  const data = JSON.stringify({app:"watch-journal", version:1, exportedAt:new Date().toISOString(), fields:S.fields, popularity:S.popDefaults,
     brands:[...S.brands.values()], watches:[...S.watches.values()]}, null, 2);
   const name = `watch-journal-backup-${new Date().toISOString().slice(0,10)}.json`;
   if (!S.downloads) { toast("Downloads aren't available in this view. Open the journal in a browser on your computer.", true); return; }
@@ -18,6 +18,7 @@ importIn.addEventListener("change", async () => {
   confirmBox({title:"Restore from backup?", body:`This restores ${j.brands.length} brands and ${j.watches.length} watches from ${f.name}. Entries in the backup replace the current versions of the same entries. Nothing else is deleted.`, ok:"Restore", onOk: async () => {
     toast("Restoring…");
     if (Array.isArray(j.fields)) await write("config/fields", {fields:j.fields, updatedAt:Date.now()});
+    if (j.popularity && typeof j.popularity === "object") await write("config/popularity", {scores:j.popularity, updatedAt:Date.now()});
     for (const b of j.brands) if (b?.id) await write("brands/" + slug(b.id), plain(b));
     for (const w of j.watches) if (w?.id) await write("watches/" + slug(w.id), plain(w));
     toast("Backup restored");

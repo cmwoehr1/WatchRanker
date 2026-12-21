@@ -45,6 +45,7 @@
     <span class="edit-bar">
       <button class="btn small" data-act="export">Download backup</button>
       <button class="btn small" data-act="import" id="import-btn" hidden>Restore from backup</button>
+      <button class="btn small" id="auth-btn" hidden>Sign in</button>
     </span>
   </div>
 </footer>
@@ -55,6 +56,10 @@
 <div id="toast" class="toast" role="status" hidden></div>
 
 <!-- Plain scripts (not modules) loaded in order. They share top-level names, so order matters: core, pages, ui, edit, then app/connect.js last. -->
+<!-- Standalone site only: Supabase client, its settings, and the adapter that stands in for claude.ai. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"></script>
+<script src="js/backend/config.js"></script>
+<script src="js/backend/supabase.js"></script>
 <script src="js/core/constants.js"></script>
 <script src="js/core/state.js"></script>
 <script src="js/core/helpers.js"></script>
@@ -79,5 +84,6 @@
 <script src="js/app/actions.js"></script>
 <script src="js/app/header.js"></script>
 <script src="js/app/connect.js"></script>
+<script src="js/app/auth.js"></script>
 </body>
 </html>

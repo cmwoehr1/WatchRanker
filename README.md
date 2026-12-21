@@ -59,7 +59,9 @@ js/
   pages/                Home (list, Board, drag between ranks, rail), brand, fakes, watch
   ui/                   Global search, in-page search boxes, dialogs
   edit/                 Forms, pros/cons and tips, photos, generations, delete, backup
-  app/                  Button actions, header toggles, and connect.js (starts the app)
+  app/                  Button actions, header toggles, connect.js (starts the app), auth.js (sign in)
+  backend/              Supabase settings and the adapter for the standalone site
+supabase/setup.sql      Database setup for the standalone site
 brands.txt              Every brand in the journal, A to Z
 docs/PROJECT_SCOPE.md   Requirements and status
 ```
@@ -83,6 +85,22 @@ The data itself is not in this repository. It lives in the artifact's database. 
 
 [`docs/PROJECT_SCOPE.md`](docs/PROJECT_SCOPE.md) covers the full requirements, the brands moved to a different tier and why, the country corrections, and current status. It's exported from the live [scope doc on claude.ai](https://claude.ai/artifact/M2uwX6nofw3GHJQZH3igtN).
 
-## Running it
+## Running it as its own website
 
-To run the file somewhere other than claude.ai, you need to provide a `window.claude` object that offers the `db`, `user`, `assets` and `downloads` capabilities. If no database is available, the page says so.
+The same code runs as a standalone site on GitHub Pages, with its data in [Supabase](https://supabase.com) (free plan). Anyone with the link can read it. Only the owner can sign in and edit.
+
+`js/backend/supabase.js` provides the database, photo storage, login and downloads that claude.ai would otherwise provide, so the rest of the app is unchanged. On claude.ai that file does nothing.
+
+### One-time setup
+
+1. **Create the database.** Make a free Supabase account and a new project. Open **SQL Editor**, paste in [`supabase/setup.sql`](supabase/setup.sql) and choose **Run**.
+2. **Create your login.** Go to **Authentication > Users > Add user** and add your email and a password. Then run this line in the SQL Editor to make that account the owner:
+   ```sql
+   insert into public.owners (user_id) select id from auth.users on conflict do nothing;
+   ```
+   Then go to **Authentication > Sign In / Providers** and turn off **Allow new users to sign up**.
+3. **Connect the site.** Copy the **Project URL** and the **anon** (public) key from **Project Settings > API** into [`js/backend/config.js`](js/backend/config.js). Never use the `service_role` key.
+4. **Publish.** On GitHub, go to **Settings > Pages**, set **Source** to *Deploy from a branch*, and choose `main` and `/ (root)`. The site appears at `https://cmwoehr1.github.io/WatchRanker/`.
+5. **Add your data.** Open the site, choose **Sign in** at the bottom of the page, turn on **Edit mode**, choose **Restore from backup** and pick a backup file. Use **Download backup** in the claude.ai version to make one.
+
+Until step 3 is done, the page shows a notice instead of the journal.

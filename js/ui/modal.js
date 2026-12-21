@@ -21,7 +21,7 @@ function openForm({title, intro, fields, submit = "Save", onSubmit}){
       ? `<select id="f-${f.id}">${f.options.map(o => `<option value="${esc(o.value)}"${o.value === (f.value ?? "") ? " selected" : ""}>${esc(o.label)}</option>`).join("")}</select>`
       : f.type === "textarea"
       ? `<textarea id="f-${f.id}" placeholder="${esc(f.ph||"")}">${esc(f.value ?? "")}</textarea>`
-      : `<input id="f-${f.id}" type="text" ${f.type === "number" ? 'inputmode="numeric"' : ""} value="${esc(f.value ?? "")}" placeholder="${esc(f.ph||"")}" autocomplete="off">`}</div>`;
+      : `<input id="f-${f.id}" type="${f.type === "password" || f.type === "email" ? f.type : "text"}" ${f.type === "number" ? 'inputmode="numeric"' : ""} value="${esc(f.value ?? "")}" placeholder="${esc(f.ph||"")}" autocomplete="${f.type === "password" ? "current-password" : f.type === "email" ? "username" : "off"}">`}</div>`;
   const m = openModal(title, `<form novalidate>${intro ? `<p class="intro">${esc(intro)}</p>` : ""}<div class="fgrid">${fields.map(fh).join("")}</div><p class="ferr" hidden></p><div class="mact"><button type="button" class="btn ghost" data-close>Cancel</button><button type="submit" class="btn primary">${esc(submit)}</button></div></form>`);
   const form = m.querySelector("form"), err = m.querySelector(".ferr"), btn = m.querySelector("button[type=submit]");
   form.addEventListener("submit", async e => {
